@@ -1,8 +1,10 @@
 // Lógica de la app: navegación, plan de 30 días y sesiones
 let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
+if(!INJ[st.inj]||typeof st.done!=='object')st={};
+history.replaceState({id:'s1'},'');addEventListener('popstate',e=>go(e.state?.id||'s1',false));
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 document.getElementById('opts').innerHTML=Object.entries(INJ).map(([k,v])=>`<button class="opt" onclick="pick('${k}')"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
 function pick(k){st={inj:k,done:{}};save();plan()}
 function reset(){st={};save();go('s3')}
