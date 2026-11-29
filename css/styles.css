@@ -24,3 +24,11 @@ p{color:var(--mut);line-height:1.5}
 .fig line{stroke:#f1f5f9;stroke-width:3;stroke-linecap:round}.fig circle{fill:#6b4226}
 .fig .mq{stroke:#555;stroke-width:3;fill:none;stroke-linecap:round}.fig rect{fill:var(--acc2)}
 .note{background:#422006;color:#fde68a;border-radius:12px;padding:12px;font-size:.85rem;margin-bottom:16px}
+/* Móvil */
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior-y:none}
+.screen{min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.btn{min-height:52px}.btn:active,.opt:active,.day>button:active{transform:scale(.98)}
+.fig{aspect-ratio:3/2;object-fit:contain}
+.nav{display:flex;gap:10px;position:sticky;bottom:0;padding:16px 0 env(safe-area-inset-bottom);background:linear-gradient(transparent,var(--bg) 35%)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}

@@ -1,11 +1,12 @@
 // Lógica de la app: navegación, plan de 30 días y sesiones
+let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 document.getElementById('opts').innerHTML=Object.entries(INJ).map(([k,v])=>`<button class="opt" onclick="pick('${k}')"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
 function pick(k){st={inj:k,done:{}};save();plan()}
 function reset(){st={};save();go('s3')}
-function plan(){
+function plan(){try{wl?.release()}catch(e){}wl=null;
   const inj=st.inj;document.getElementById('pl').textContent='Adaptado a: '+INJ[inj].n+'. Toca un día para empezar la sesión.';
   let h='';
   for(let d=1;d<=30;d++){const D=DAYS[WEEK[(d-1)%7]],n=dayEx(d).length;
@@ -16,7 +17,7 @@ function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7),sets=w===1?2:w<4?3:4
   return DAYS[type].e.filter(id=>!EX[id].x.includes(st.inj)).map(id=>{const e=EX[id];
     return {id,...e,dose:!e.r?(type==='cardio'?15+w*5:15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
 let cur={d:1,i:0};
-function openDay(d){cur={d,i:0};show();go('s5')}
+function openDay(d){cur={d,i:0};show();go("s5");lock()}
 function show(){const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
   let h=`<button class="btn sec" style="margin:0 0 16px" onclick="plan()">‹ Volver al plan</button><h2 style="margin-bottom:4px">Día ${d} · ${D.n}</h2>`;
   if(!L.length){h+=`<p>Hoy toca descansar. Si quieres, camina 20 min en llano.</p><button class="btn" onclick="finish()">Descanso hecho ✔</button>`}
@@ -25,10 +26,13 @@ function show(){const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.get
     <p><b style="color:var(--acc)">Ejercicio ${i+1} de ${L.length}</b></p><h2 style="margin:8px 0">${e.n}</h2>
     <img class="fig" data-p="${PH[e.id]}" src="${IMG}${PH[e.id]}/0.jpg" alt="Persona haciendo ${e.n}">
     <div class="day" style="padding:16px;margin-top:12px"><p>🏋️ <b style="color:var(--txt)">Máquina:</b> ${e.m}</p><p>🔁 <b style="color:var(--txt)">Hacer:</b> ${e.dose}</p><p>💡 ${e.t}</p></div>
-    <div style="display:flex;gap:10px">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
+    <div class="nav">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
     ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>`}
-  el.innerHTML=h;scrollTo(0,0)}
+  el.innerHTML=h;scrollTo(0,0);pre(L,i)}
+function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
 function finish(){st.done[cur.d]=true;save();plan()}
 function bar(){const n=Object.values(st.done||{}).filter(Boolean).length;document.getElementById('bar').style.width=(n/30*100)+'%'}
 let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
 if(st.inj)plan();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
