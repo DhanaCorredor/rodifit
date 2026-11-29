@@ -1,5 +1,5 @@
 // Offline: guarda en caché todo lo que se carga (útil en gimnasios con mala cobertura)
-const C = 'rodifit-v4';
+const C = 'rodifit-v5';
 importScripts('js/data.js');
 const used = new Set(Object.values(DAYS).flatMap(d => d.e));
 const CORE = ['./', 'index.html', 'css/styles.css', 'js/data.js', 'js/app.js', 'manifest.json', 'assets/icons/icon-192.png', 'assets/logo.svg',
