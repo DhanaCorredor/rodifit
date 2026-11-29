@@ -4,34 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RodiFit</title>
-<style>
-:root{color-scheme:dark;--bg:#000;--card:#1a1a1a;--txt:#fafafa;--mut:#a3a3a3;--acc:#f97316;--acc2:#fdba74;--warn:#fbbf24}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-.screen{display:none;min-height:100vh;padding:24px 16px;max-width:520px;margin:0 auto;flex-direction:column}
-.screen.on{display:flex}
-h1{font-size:2rem;line-height:1.2}h2{font-size:1.5rem;margin-bottom:16px}
-p{color:var(--mut);line-height:1.5}
-.btn{background:var(--acc);color:#000;border:0;border-radius:14px;padding:16px;font-size:1.1rem;font-weight:700;width:100%;cursor:pointer;margin-top:16px}
-.btn.sec{background:var(--card);color:var(--txt)}
-.center{text-align:center;justify-content:space-between}
-.gift{font-size:4rem;margin:24px 0 8px}
-.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--txt);border:2px solid transparent;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1rem;cursor:pointer}
-.opt b{display:block;margin-bottom:4px}.opt span{color:var(--mut);font-size:.9rem}
-.opt:hover,.opt:focus{border-color:var(--acc)}
-.logo{font-size:3rem;font-weight:800;margin-top:40px}.logo i{color:var(--acc);font-style:normal}
-.tag{display:inline-block;background:#431407;color:#fed7aa;border-radius:99px;padding:4px 10px;font-size:.8rem;margin:4px 4px 0 0}
-.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin:8px 0 16px}.bar div{height:100%;background:var(--acc);width:0}
-.day{background:var(--card);border-radius:14px;margin-bottom:10px;overflow:hidden}
-.day>button{all:unset;display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;cursor:pointer;box-sizing:border-box}
-.day.done>button{opacity:.6}.day.done .n::after{content:" ✅"}
-.day .body{display:none;padding:0 16px 16px}.day.open .body{display:block}
-.ex{border-top:1px solid #333;padding:10px 0}.ex b{display:block}.ex small{color:var(--acc2)}.ex p{font-size:.85rem}
-.fig{display:block;width:100%;max-width:320px;margin:8px auto;background:#fff;border-radius:12px}
-.fig line{stroke:#f1f5f9;stroke-width:3;stroke-linecap:round}.fig circle{fill:#6b4226}
-.fig .mq{stroke:#555;stroke-width:3;fill:none;stroke-linecap:round}.fig rect{fill:var(--acc2)}
-.note{background:#422006;color:#fde68a;border-radius:12px;padding:12px;font-size:.85rem;margin-bottom:16px}
-</style>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
@@ -94,86 +67,7 @@ p{color:var(--mut);line-height:1.5}
 
 <section class="screen" id="s5"><div id="ses"></div></section>
 
-<script>
-const INJ={
-  menisco:{n:'Menisco',d:'Dolor al girar o agacharte'},
-  lca:{n:'Ligamento cruzado (LCA)',d:'Rodilla inestable o operada'},
-  rotula:{n:'Dolor de rótula',d:'Duele al subir escaleras o estar sentado mucho'},
-  tendon:{n:'Tendinitis rotuliana',d:'Dolor justo debajo de la rótula'},
-  artrosis:{n:'Artrosis / desgaste',d:'Rigidez y dolor con el uso'},
-  general:{n:'No lo sé / dolor general',d:'Plan seguro para cualquier rodilla'}
-};
-// Todos los ejercicios: 0 impacto en la rodilla. x = lesiones a las que NO se recomienda.
-const EX={
- prensa:{n:'Prensa de piernas (rango corto)',m:'Máquina de prensa inclinada',t:'Pies altos en la plataforma. No bajes de 90°. Pon los topes de seguridad.',r:'12',x:[]},
- curl:{n:'Curl femoral sentado',m:'Máquina de curl femoral',t:'Ajusta el respaldo para que la rodilla quede alineada con el eje de la máquina.',r:'12',x:[]},
- gluteo:{n:'Hip thrust en máquina',m:'Máquina de glúteo / hip thrust',t:'Empuja con los talones y aprieta el glúteo arriba 1 segundo.',r:'12',x:[]},
- abd:{n:'Abductor',m:'Máquina de abductores (abrir piernas)',t:'Movimiento lento, sin rebotes.',r:'15',x:[]},
- add:{n:'Aductor',m:'Máquina de aductores (cerrar piernas)',t:'Rango cómodo, no fuerces la apertura.',r:'15',x:['menisco']},
- ext:{n:'Extensión de cuádriceps (rango parcial)',m:'Máquina de extensión de piernas',t:'Peso ligero. Solo la mitad final del movimiento.',r:'12',x:['lca','rotula']},
- isoExt:{n:'Isométrico en extensión de cuádriceps',m:'Máquina de extensión de piernas',t:'Rodilla a 60°, empuja y aguanta 30-45 s. Suele calmar el tendón.',r:'4×40 s',x:['lca','rotula','menisco','artrosis','general']},
- rdl:{n:'Peso muerto rumano con mancuernas',m:'Mancuernas',t:'Rodillas un poco flexionadas y quietas. Baja con la espalda recta.',r:'10',x:[]},
- gemelo:{n:'Gemelo sentado',m:'Máquina de gemelos sentado o prensa',t:'Sube y baja despacio solo con el tobillo.',r:'15',x:[]},
- puente:{n:'Puente de glúteo en el suelo',m:'Esterilla',t:'Pies cerca del culo, sube la cadera sin arquear la espalda.',r:'15',x:[]},
- chest:{n:'Press de pecho en máquina',m:'Chest press',t:'Agarres a la altura del pecho. Espalda pegada al respaldo.',r:'10',x:[]},
- jalon:{n:'Jalón al pecho',m:'Máquina de jalón / polea alta',t:'Lleva la barra al pecho, no detrás de la nuca.',r:'10',x:[]},
- remo:{n:'Remo sentado en máquina',m:'Máquina de remo con apoyo en el pecho',t:'Saca el pecho y junta las escápulas.',r:'10',x:[]},
- hombro:{n:'Press de hombro en máquina',m:'Shoulder press (sentado)',t:'Siempre sentado: así no cargas las rodillas.',r:'10',x:[]},
- pec:{n:'Aperturas en pec deck',m:'Pec deck / butterfly',t:'Codos ligeramente flexionados.',r:'12',x:[]},
- biceps:{n:'Curl de bíceps en polea',m:'Polea baja',t:'Codos pegados al cuerpo.',r:'12',x:[]},
- triceps:{n:'Extensión de tríceps en polea',m:'Polea alta con cuerda',t:'Solo se mueve el antebrazo.',r:'12',x:[]},
- face:{n:'Face pull',m:'Polea alta con cuerda',t:'Tira hacia la cara abriendo los codos. Bueno para la postura.',r:'15',x:[]},
- plancha:{n:'Plancha',m:'Esterilla',t:'Cuerpo recto, aprieta abdomen y glúteo.',r:'30 s',x:[]},
- crunch:{n:'Crunch en máquina abdominal',m:'Máquina de abdominales',t:'Exhala al subir, sin tirar del cuello.',r:'15',x:[]},
- bici:{n:'Bicicleta estática',m:'Bici estática o reclinada',t:'Sillín alto: la rodilla casi estirada abajo. Resistencia baja-media.',r:'',x:[]},
- cuerdas:{n:'Cuerdas de batalla (sentado)',m:'Cuerdas de batalla (zona funcional)',t:'Siéntate en un banco para no cargar las rodillas. 30 s a tope y 30 s de descanso.',r:'10 × 30 s',x:[]},
- circulos:{n:'Círculos de brazos rápidos',m:'Sin material (de pie o sentado)',t:'Brazos estirados, círculos pequeños y rápidos. Cambia de sentido a mitad.',r:'4 × 45 s',x:[]},
- eliptica:{n:'Elíptica',m:'Elíptica',t:'Ritmo suave, sin resistencia alta.',r:'',x:['rotula']}
-};
-const DAYS={
- pierna:{n:'Pierna y core 🦵',e:['gluteo','rdl','abd','add','gemelo','plancha','bici']},
- torso:{n:'Torso 💪',e:['chest','jalon','remo','hombro','pec','biceps','triceps','face','bici']},
- pierna2:{n:'Glúteo, femoral y core 🍑',e:['puente','gluteo','rdl','abd','crunch','plancha','bici']},
- cardio:{n:'Cardio sin impacto 🚴',e:['bici','cuerdas','circulos','crunch']},
- rest:{n:'Descanso 😴',e:[]}
-};
-const WEEK=['pierna','torso','cardio','pierna2','torso','rest','rest'];
-let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-document.getElementById('opts').innerHTML=Object.entries(INJ).map(([k,v])=>`<button class="opt" onclick="pick('${k}')"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
-function pick(k){st={inj:k,done:{}};save();plan()}
-function reset(){st={};save();go('s3')}
-function plan(){
-  const inj=st.inj;document.getElementById('pl').textContent='Adaptado a: '+INJ[inj].n+'. Toca un día para empezar la sesión.';
-  let h='';
-  for(let d=1;d<=30;d++){const D=DAYS[WEEK[(d-1)%7]],n=dayEx(d).length;
-    h+=`<div class="day${st.done[d]?' done':''}"><button onclick="openDay(${d})"><span class="n"><b>Día ${d}</b> · ${D.n}</span><span>${n?n+' ejercicios ›':'›'}</span></button></div>`}
-  document.getElementById('days').innerHTML=h;bar();go('s4');
-}
-function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7),sets=w===1?2:w<4?3:4;
-  return DAYS[type].e.filter(id=>!EX[id].x.includes(st.inj)).map(id=>{const e=EX[id];
-    return {id,...e,dose:!e.r?(type==='cardio'?15+w*5:15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
-let cur={d:1,i:0};
-function openDay(d){cur={d,i:0};show();go('s5')}
-function show(){const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
-  let h=`<button class="btn sec" style="margin:0 0 16px" onclick="plan()">‹ Volver al plan</button><h2 style="margin-bottom:4px">Día ${d} · ${D.n}</h2>`;
-  if(!L.length){h+=`<p>Hoy toca descansar. Si quieres, camina 20 min en llano.</p><button class="btn" onclick="finish()">Descanso hecho ✔</button>`}
-  else{const e=L[i];
-    h+=`<p>${i===0?'Calienta 5-10 min en bici. ':''}Descansa 60-90 s entre series.</p><div class="bar"><div style="width:${(i+1)/L.length*100}%"></div></div>
-    <p><b style="color:var(--acc)">Ejercicio ${i+1} de ${L.length}</b></p><h2 style="margin:8px 0">${e.n}</h2>
-    <img class="fig" data-p="${PH[e.id]}" src="${IMG}${PH[e.id]}/0.jpg" alt="Persona haciendo ${e.n}">
-    <div class="day" style="padding:16px;margin-top:12px"><p>🏋️ <b style="color:var(--txt)">Máquina:</b> ${e.m}</p><p>🔁 <b style="color:var(--txt)">Hacer:</b> ${e.dose}</p><p>💡 ${e.t}</p></div>
-    <div style="display:flex;gap:10px">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
-    ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>`}
-  el.innerHTML=h;scrollTo(0,0)}
-function finish(){st.done[cur.d]=true;save();plan()}
-function bar(){const n=Object.values(st.done||{}).filter(Boolean).length;document.getElementById('bar').style.width=(n/30*100)+'%'}
-// Fotos reales (inicio/final) de free-exercise-db, dominio público
-const IMG='img/';
-const PH={prensa:'Leg_Press',curl:'Seated_Leg_Curl',gluteo:'Barbell_Hip_Thrust',abd:'Thigh_Abductor',add:'Thigh_Adductor',ext:'Leg_Extensions',isoExt:'Leg_Extensions',rdl:'Stiff-Legged_Dumbbell_Deadlift',gemelo:'Seated_Calf_Raise',puente:'Butt_Lift_Bridge',chest:'Leverage_Chest_Press',jalon:'Wide-Grip_Lat_Pulldown',remo:'Seated_Cable_Rows',hombro:'Leverage_Shoulder_Press',pec:'Butterfly',biceps:'Standing_Biceps_Cable_Curl',triceps:'Triceps_Pushdown_-_Rope_Attachment',face:'Face_Pull',plancha:'Plank',crunch:'Ab_Crunch_Machine',bici:'Bicycling_Stationary',eliptica:'Elliptical_Trainer',cuerdas:'Battling_Ropes',circulos:'Arm_Circles'};
-let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
-if(st.inj)plan();
-</script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

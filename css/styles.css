@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--bg:#000;--card:#1a1a1a;--txt:#fafafa;--mut:#a3a3a3;--acc:#f97316;--acc2:#fdba74;--warn:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.screen{display:none;min-height:100vh;padding:24px 16px;max-width:520px;margin:0 auto;flex-direction:column}
+.screen.on{display:flex}
+h1{font-size:2rem;line-height:1.2}h2{font-size:1.5rem;margin-bottom:16px}
+p{color:var(--mut);line-height:1.5}
+.btn{background:var(--acc);color:#000;border:0;border-radius:14px;padding:16px;font-size:1.1rem;font-weight:700;width:100%;cursor:pointer;margin-top:16px}
+.btn.sec{background:var(--card);color:var(--txt)}
+.center{text-align:center;justify-content:space-between}
+.gift{font-size:4rem;margin:24px 0 8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--txt);border:2px solid transparent;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1rem;cursor:pointer}
+.opt b{display:block;margin-bottom:4px}.opt span{color:var(--mut);font-size:.9rem}
+.opt:hover,.opt:focus{border-color:var(--acc)}
+.logo{font-size:3rem;font-weight:800;margin-top:40px}.logo i{color:var(--acc);font-style:normal}
+.tag{display:inline-block;background:#431407;color:#fed7aa;border-radius:99px;padding:4px 10px;font-size:.8rem;margin:4px 4px 0 0}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin:8px 0 16px}.bar div{height:100%;background:var(--acc);width:0}
+.day{background:var(--card);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.day>button{all:unset;display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;cursor:pointer;box-sizing:border-box}
+.day.done>button{opacity:.6}.day.done .n::after{content:" ✅"}
+.day .body{display:none;padding:0 16px 16px}.day.open .body{display:block}
+.ex{border-top:1px solid #333;padding:10px 0}.ex b{display:block}.ex small{color:var(--acc2)}.ex p{font-size:.85rem}
+.fig{display:block;width:100%;max-width:320px;margin:8px auto;background:#fff;border-radius:12px}
+.fig line{stroke:#f1f5f9;stroke-width:3;stroke-linecap:round}.fig circle{fill:#6b4226}
+.fig .mq{stroke:#555;stroke-width:3;fill:none;stroke-linecap:round}.fig rect{fill:var(--acc2)}
+.note{background:#422006;color:#fde68a;border-radius:12px;padding:12px;font-size:.85rem;margin-bottom:16px}
