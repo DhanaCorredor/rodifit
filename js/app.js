@@ -27,7 +27,7 @@ function show(){const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.get
     h+=`<p>${i===0?'Calienta 5-10 min en bici. ':''}Descansa 60-90 s entre series.</p><div class="bar"><div style="width:${(i+1)/L.length*100}%"></div></div>
     <p><b style="color:var(--acc)">Ejercicio ${i+1} de ${L.length}</b></p><h2 style="margin:8px 0">${e.n}</h2>
     <img class="fig" data-p="${PH[e.id]}" src="${IMG}${PH[e.id]}/0.jpg" alt="Persona haciendo ${e.n}">
-    <div class="day" style="padding:16px;margin-top:12px"><p>🏋️ <b style="color:var(--txt)">Máquina:</b> ${e.m}</p><p>🔁 <b style="color:var(--txt)">Hacer:</b> ${e.dose}</p><p>💡 ${e.t}</p></div>
+    <div class="day" style="padding:16px;margin-top:12px"><p>🏋️ <b style="color:var(--txt)">Máquina:</b> ${e.m}</p><p>💪 <b style="color:var(--txt)">Trabaja:</b> ${e.mu}</p><p>🔁 <b style="color:var(--txt)">Hacer:</b> ${e.dose}</p><p>💡 ${e.t}</p></div>
     <div class="nav">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
     ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>`}
   el.innerHTML=h;scrollTo(0,0);pre(L,i)}
