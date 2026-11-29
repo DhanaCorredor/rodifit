@@ -32,3 +32,4 @@ body{-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscrol
 .fig{aspect-ratio:3/2;object-fit:contain}
 .nav{display:flex;gap:10px;position:sticky;bottom:0;padding:16px 0 env(safe-area-inset-bottom);background:linear-gradient(transparent,var(--bg) 35%)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.logo{display:flex;align-items:center;gap:.25em}.mark{height:1.15em;width:auto}
