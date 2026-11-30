@@ -34,6 +34,7 @@ const IMG='assets/img/exercises/';
 const PH={gluteo:'Barbell_Hip_Thrust',abd:'Thigh_Abductor',add:'Thigh_Adductor',rdl:'Stiff-Legged_Dumbbell_Deadlift',gemelo:'Seated_Calf_Raise',puente:'Butt_Lift_Bridge',chest:'Leverage_Chest_Press',jalon:'Wide-Grip_Lat_Pulldown',remo:'Seated_Cable_Rows',hombro:'Leverage_Shoulder_Press',pec:'Butterfly',biceps:'Standing_Biceps_Cable_Curl',triceps:'Triceps_Pushdown_-_Rope_Attachment',face:'Face_Pull',plancha:'Plank',crunch:'Ab_Crunch_Machine',bici:'Bicycling_Stationary',cuerdas:'Battling_Ropes',circulos:'Arm_Circles'};
 // Frases de motivación al terminar una sesión (una distinta cada día)
 const FRASES=[
+ '¡Vamos mi negro, te estás poniendo divino! 🔥',
  'Cada sesión cuenta. Hoy has sumado una más 💪',
  'Tus rodillas te dan las gracias. Tu cuerpo también 🙌',
  'No hace falta saltar para avanzar. Lo estás demostrando 🔥',
