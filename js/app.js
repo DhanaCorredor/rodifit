@@ -1,22 +1,20 @@
 // Lógica de la app: navegación, plan de 30 días y sesiones
 let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
-if(!INJ[st.inj]||typeof st.done!=='object')st={};
+if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};
 history.replaceState({id:'s1'},'');addEventListener('popstate',e=>go(e.state?.id||'s1',false));
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-document.getElementById('opts').innerHTML=Object.entries(INJ).map(([k,v])=>`<button class="opt" onclick="pick('${k}')"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
-function pick(k){st={inj:k,done:{}};save();plan()}
-function reset(){st={};save();go('s2')}
+function start(){if(!st.started)st={started:1,done:{}};save();plan()}
 function plan(){try{wl?.release()}catch(e){}wl=null;
-  const inj=st.inj;document.getElementById('pl').textContent='Adaptado a: '+INJ[inj].n+'. Toca un día para empezar la sesión.';
+  document.getElementById('pl').textContent='Toca un día para empezar la sesión.';
   let h='';
   for(let d=1;d<=30;d++){const D=DAYS[WEEK[(d-1)%7]],n=dayEx(d).length;
     h+=`<div class="day${st.done[d]?' done':''}"><button onclick="openDay(${d})"><span class="n"><b>Día ${d}</b> · ${D.n}</span><span>${n?n+' ejercicios ›':'›'}</span></button></div>`}
   document.getElementById('days').innerHTML=h;bar();go('s4');
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7),sets=w===1?2:w<4?3:4;
-  return DAYS[type].e.filter(id=>!EX[id].x.includes(st.inj)).map(id=>{const e=EX[id];
+  return DAYS[type].e.map(id=>{const e=EX[id];
     return {id,...e,dose:!e.r?(type==='cardio'?15+w*5:15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
 let cur={d:1,i:0};
 function openDay(d){cur={d,i:0};show();go("s5");lock()}
@@ -35,7 +33,7 @@ function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEac
 function finish(){st.done[cur.d]=true;save();plan()}
 function bar(){const n=Object.values(st.done||{}).filter(Boolean).length;document.getElementById('bar').style.width=(n/30*100)+'%'}
 let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
-if(st.inj)plan();
+if(st.started)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function openGift(){const b=document.getElementById('box');if(b.dataset.o)return;b.dataset.o=1;surprise();b.classList.add('shake');
