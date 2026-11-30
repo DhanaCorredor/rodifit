@@ -134,3 +134,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wadd input:focus{border-color:var(--acc);outline:none}.wadd .btn{width:auto;margin:0;padding:0 18px;min-height:48px}
 .wmsg{font-size:.85rem;min-height:1em;margin-top:-6px}
 .topbar{display:flex;justify-content:space-between;align-items:center}
+.wbanner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px;color:var(--txt);font:inherit;cursor:pointer;animation:glow 2s ease-in-out infinite alternate}
+.wbanner span{font-size:1.8rem}.wbanner div{flex:1}.wbanner b{display:block}.wbanner small{color:var(--mut)}.wbanner i{font-style:normal;font-size:1.6rem;color:var(--acc)}
+#wbanner:empty{display:none}
+@keyframes glow{to{box-shadow:0 0 16px rgba(249,115,22,.45)}}
+@media (prefers-reduced-motion:reduce){.wbanner{animation:none}}

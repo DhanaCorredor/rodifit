@@ -19,7 +19,7 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
       h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${nm(d)}${done[d]?", hecho":""}"><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
     h+="</div>"}
-  document.getElementById("days").innerHTML=h;go("s4");
+  document.getElementById("days").innerHTML=h;document.getElementById("wbanner").innerHTML=pesoDue()?'<button class="wbanner" onclick="weighNow()"><span>⚖️</span><div><b>Toca pesarte esta semana</b><small>Apunta tu peso y mira cuánto llevas perdido</small></div><i>›</i></button>':'';go("s4");
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
@@ -90,3 +90,5 @@ function openSettings(){const s=(id,v)=>document.getElementById(id).value=v??'';
 function addPeso(){const v=+document.getElementById('f-kg').value;
   if(!v||v<30||v>300){document.getElementById('wmsg').textContent='Escribe un peso entre 30 y 300 kg.';return}
   st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();renderPeso();document.getElementById('wmsg').textContent='Guardado ✔'}
+function pesoDue(){const S=[...(st.peso0?[{f:st.start}]:[]),...(st.pesos||[])].map(p=>p.f).sort(),l=S[S.length-1];return st.started&&(!l||(new Date(hoy())-new Date(l))/864e5>=7)&&!(st.start>hoy())}
+function weighNow(){openSettings();const i=document.getElementById('f-kg');i.scrollIntoView({block:'center'});setTimeout(()=>i.focus(),300)}
