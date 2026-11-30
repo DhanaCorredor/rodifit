@@ -139,3 +139,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #wbanner:empty{display:none}
 @keyframes glow{to{box-shadow:0 0 16px rgba(249,115,22,.45)}}
 @media (prefers-reduced-motion:reduce){.wbanner{animation:none}}
+/* Pop-up de peso */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.mcard{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:24px;width:100%;max-width:480px;text-align:center;display:flex;flex-direction:column;gap:10px;animation:appear .35s both}
+.mcard .big{font-size:3rem;line-height:1}.mcard h2{margin:0}
+.mcard input{width:100%;background:#000;color:var(--txt);border:2px solid #333;border-radius:12px;padding:14px;font:inherit;font-size:18px;text-align:center}
+.mcard input:focus{border-color:var(--acc);outline:none}.mcard .btn{margin-top:0}

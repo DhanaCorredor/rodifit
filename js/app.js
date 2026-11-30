@@ -19,7 +19,7 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
       h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${nm(d)}${done[d]?", hecho":""}"><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
     h+="</div>"}
-  document.getElementById("days").innerHTML=h;document.getElementById("wbanner").innerHTML=pesoDue()?'<button class="wbanner" onclick="weighNow()"><span>⚖️</span><div><b>Toca pesarte esta semana</b><small>Apunta tu peso y mira cuánto llevas perdido</small></div><i>›</i></button>':'';go("s4");
+  document.getElementById("days").innerHTML=h;renderPeso("wbanner",false);go("s4");if(pesoDue()&&st.wdismiss!==hoy())showWeighModal();
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
@@ -77,18 +77,24 @@ function restartAsk(b){if(b.dataset.ok){st.done={};st.start=new Date().toISOStri
   b.dataset.ok=1;b.textContent="¿Seguro? Se borra el progreso de este mes. Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Reiniciar el mes"},4000)}
 // Peso semanal
 const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1}),hoy=()=>new Date().toISOString().slice(0,10);
-function renderPeso(){const el=document.getElementById('peso');if(!el)return;if(!st.started){el.innerHTML='';return}
+function renderPeso(id='peso',input=true){const el=document.getElementById(id);if(!el)return;if(!st.started){el.innerHTML='';return}
   const S=[...(st.peso0?[{f:st.start,kg:st.peso0}]:[]),...(st.pesos||[])].sort((a,b)=>a.f<b.f?-1:1),last=S[S.length-1],first=S[0];
   const lost=last?+(first.kg-last.kg).toFixed(1):0,left=st.meta&&last?+(last.kg-st.meta).toFixed(1):null;
+  if(!input&&!last){el.innerHTML='';return}
   const due=!last||(new Date(hoy())-new Date(last.f))/864e5>=7;let svg='';
   if(S.length>1){const ks=S.map(p=>p.kg),mx=Math.max(...ks),mn=Math.min(...ks),r=mx-mn||1,P=S.map((p,k)=>[12+k*276/(S.length-1),12+(mx-p.kg)/r*56]);
     svg=`<svg class="wchart" viewBox="0 0 300 92" role="img" aria-label="Evolución del peso"><polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${P.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${k===P.length-1?5:3}" fill="${k===P.length-1?'#fff':'#f97316'}"/>`).join('')}<text x="12" y="88" fill="#a3a3a3" font-size="11">${fmt(first.kg)} kg</text><text x="288" y="88" fill="#fafafa" font-size="11" text-anchor="end">${fmt(last.kg)} kg</text></svg>`}
-  el.innerHTML=`<div class="wcard"><div class="whead"><h3>⚖️ Tu peso</h3>${due?'<span class="pill">Toca pesarte</span>':''}</div>
+  el.innerHTML=`<div class="wcard"><div class="whead"><h3>⚖️ ${input?'Tu peso':'Tu evolución'}</h3>${due&&input?'<span class="pill">Toca pesarte</span>':''}</div>
   ${last?`<div class="wnums"><div><b>${fmt(last.kg)}</b><span>kg ahora</span></div><div><b>${lost>0?'−'+fmt(lost):lost<0?'+'+fmt(-lost):'0'}</b><span>kg perdidos</span></div>${left!==null?`<div><b>${left>0?fmt(left):'🎯'}</b><span>${left>0?'kg para tu meta':'¡meta lograda!'}</span></div>`:''}</div>`:'<p>Apunta tu peso una vez por semana, siempre a la misma hora, y mira cómo baja.</p>'}
-  ${svg}<div class="wadd"><input type="number" id="f-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn" onclick="addPeso()">Guardar</button></div><p id="wmsg" class="wmsg"></p></div>`}
+  ${svg}${input?`<div class="wadd"><input type="number" id="f-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn" onclick="addPeso()">Guardar</button></div><p id="wmsg" class="wmsg"></p>`:'<button class="link" style="margin:0;padding:4px" onclick="openSettings()">Apuntar peso o personalizar ›</button>'}</div>`}
 function openSettings(){const s=(id,v)=>document.getElementById(id).value=v??'';s('f-start',st.start);s('f-peso',st.peso0);s('f-meta',st.meta);document.getElementById('go').textContent='Guardar y volver al plan →';document.querySelector('label[for=f-peso]').textContent='Peso inicial (kg)';renderPeso();go('s2')}
 function addPeso(){const v=+document.getElementById('f-kg').value;
   if(!v||v<30||v>300){document.getElementById('wmsg').textContent='Escribe un peso entre 30 y 300 kg.';return}
   st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();renderPeso();document.getElementById('wmsg').textContent='Guardado ✔'}
-function pesoDue(){const S=[...(st.peso0?[{f:st.start}]:[]),...(st.pesos||[])].map(p=>p.f).sort(),l=S[S.length-1];return st.started&&(!l||(new Date(hoy())-new Date(l))/864e5>=7)&&!(st.start>hoy())}
-function weighNow(){openSettings();const i=document.getElementById('f-kg');i.scrollIntoView({block:'center'});setTimeout(()=>i.focus(),300)}
+function pesoDue(){const S=[{f:st.start},...(st.pesos||[])].map(p=>p.f).sort(),l=S[S.length-1];return st.started&&(!l||(new Date(hoy())-new Date(l))/864e5>=7)&&!(st.start>hoy())}
+function showWeighModal(){const m=document.getElementById('modal');m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">⚖️</div><h2 id="mt">¡Semana completada!</h2><p>Toca pesarte. Apunta tu peso de hoy y mira tu evolución.</p>
+  <input type="number" id="m-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><p id="m-msg" class="wmsg"></p>
+  <button class="btn" onclick="saveModal()">Guardar peso</button><button class="link dim" onclick="closeModal(true)">Ahora no</button></div>`;m.hidden=false;setTimeout(()=>document.getElementById('m-kg').focus(),300)}
+function saveModal(){const v=+document.getElementById('m-kg').value;if(!v||v<30||v>300){document.getElementById('m-msg').textContent='Escribe un peso entre 30 y 300 kg.';return}
+  st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();closeModal();plan();document.getElementById('wbanner').scrollIntoView({block:'center',behavior:'smooth'})}
+function closeModal(later){if(later){st.wdismiss=hoy();save()}document.getElementById('modal').hidden=true}
