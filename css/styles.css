@@ -278,3 +278,4 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @keyframes neon{50%{box-shadow:0 0 18px rgba(249,115,22,.8)}}
 .cal{animation:appear .5s .2s both}
 @media (prefers-reduced-motion:reduce){#s4::before,#s4::after,.today,.today::after,.pcard,.cal,.chip.next{animation:none}.rfg2{animation:none;stroke-dashoffset:var(--off)}}
+#s4 .mbar div{background:linear-gradient(90deg,#fdba74,#ea580c);box-shadow:0 0 10px rgba(249,115,22,.7);animation:grow 1.2s .2s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{width:0}}
