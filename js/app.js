@@ -7,11 +7,18 @@ const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 function start(){if(!st.started)st={started:1,done:{}};save();plan()}
 function plan(){try{wl?.release()}catch(e){}wl=null;
-  document.getElementById('pl').textContent='Toca un día para empezar la sesión.';
-  let h='';
-  for(let d=1;d<=30;d++){const D=DAYS[WEEK[(d-1)%7]],n=dayEx(d).length;
-    h+=`<div class="day${st.done[d]?' done':''}"><button onclick="openDay(${d})"><span class="n"><b>Día ${d}</b> · ${D.n}</span><span>${n?n+' ejercicios ›':'›'}</span></button></div>`}
-  document.getElementById('days').innerHTML=h;bar();go('s4');
+  const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
+  const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
+  document.getElementById("today").innerHTML=next?`<div class="today"><span class="eyebrow">Hoy toca</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
+    <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
+    <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
+    :`<div class="today"><span class="eyebrow">¡Lo lograste!</span><h2>Plan completado 🏆</h2><p>30 días cuidando tus rodillas. Eres una máquina.</p></div>`;
+  document.getElementById("pstats").innerHTML=`<div><b>${n}</b><span>días hechos</span></div><div><b>${Math.ceil((next||30)/7)}<small>/5</small></b><span>semana</span></div><div><b>${Math.round(n/30*100)}%</b><span>completado</span></div>`;
+  let h="";for(let w=1;w<=5;w++){h+=`<h3 class="wk">Semana ${w}</h3><div class="cal">`;
+    for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
+      h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${nm(d)}${done[d]?", hecho":""}"><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
+    h+="</div>"}
+  document.getElementById("days").innerHTML=h;go("s4");
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
@@ -31,7 +38,6 @@ function show(){const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.get
   el.innerHTML=h;scrollTo(0,0);pre(L,i)}
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
 function finish(){st.done[cur.d]=true;save();plan()}
-function bar(){const n=Object.values(st.done||{}).filter(Boolean).length;document.getElementById('bar').style.width=(n/30*100)+'%'}
 let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
 if(st.started)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
