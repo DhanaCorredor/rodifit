@@ -170,3 +170,15 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.medal{animation:none}}
 .today{position:relative}.today .eyebrow{padding-right:120px}
 .wpill{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.25);color:#000;border:0;border-radius:99px;padding:4px 10px;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}
+/* Regalo cerrado */
+#closed{flex:1;justify-content:center;position:relative}
+#closed::before{content:"";position:absolute;left:50%;top:55%;width:340px;height:340px;max-width:90vw;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(249,115,22,.28),transparent 65%);pointer-events:none;z-index:-1}
+.gtitle{font-size:2.2rem;line-height:1.15;margin:-4px 0 4px}
+.box{filter:drop-shadow(0 10px 30px rgba(249,115,22,.35))}
+.hint{font-weight:700;color:var(--txt)}.hint span{display:inline-block;animation:tap 1.2s ease-in-out infinite}
+.from-dhana{font-size:.85rem;margin-top:8px}
+.sparks{position:absolute;inset:-20px 0;pointer-events:none;z-index:-1}
+.sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fdba74;box-shadow:0 0 8px #f97316;opacity:0;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.4)}}
+@keyframes tap{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.sparks i,.hint span{animation:none;opacity:.6}}
