@@ -14,7 +14,6 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
     <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
     :`<div class="today"><span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
-    document.getElementById("since").innerHTML=`📅 ${fut?"Empiezas":"Empezaste"} el <b>${fd(0)}</b> · termina el <b>${fd(29)}</b>${st.peso0?`<br>⚖️ Peso inicial <b>${st.peso0} kg</b>${st.meta?` · 🎯 objetivo <b>${st.meta} kg</b>`:""}`:""}`;
   document.getElementById("pstats").innerHTML=`<div><b>${n}</b><span>días hechos</span></div><div><b>${Math.ceil((next||30)/7)}<small>/5</small></b><span>semana</span></div><div><b>${Math.round(n/30*100)}%</b><span>completado</span></div>`;
   let h="";for(let w=1;w<=5;w++){h+=`<h3 class="wk">Semana ${w}</h3><div class="cal">`;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
@@ -87,6 +86,6 @@ function renderPeso(){const el=document.getElementById('peso');if(!el)return;
   el.innerHTML=`<div class="wcard"><div class="whead"><h3>⚖️ Tu peso</h3>${due?'<span class="pill">Toca pesarte</span>':''}</div>
   ${last?`<div class="wnums"><div><b>${fmt(last.kg)}</b><span>kg ahora</span></div><div><b>${lost>0?'−'+fmt(lost):lost<0?'+'+fmt(-lost):'0'}</b><span>kg perdidos</span></div>${left!==null?`<div><b>${left>0?fmt(left):'🎯'}</b><span>${left>0?'kg para tu meta':'¡meta lograda!'}</span></div>`:''}</div>`:'<p>Apunta tu peso una vez por semana, siempre a la misma hora, y mira cómo baja.</p>'}
   ${svg}<div class="wadd"><input type="number" id="f-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn" onclick="addPeso()">Guardar</button></div><p id="wmsg" class="wmsg"></p></div>`}
-function addPeso(){const v=+document.getElementById('f-kg').value.replace?.(',','.')||+document.getElementById('f-kg').value;
+function addPeso(){const v=+document.getElementById('f-kg').value;
   if(!v||v<30||v>300){document.getElementById('wmsg').textContent='Escribe un peso entre 30 y 300 kg.';return}
   st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();renderPeso();document.getElementById('wmsg').textContent='Guardado ✔'}
