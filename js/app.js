@@ -71,7 +71,6 @@ function finish(){stopRest();st.done[cur.d]=true;save();const L=dayEx(cur.d);if(
     <button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
 function shareWin(b){const t=b.dataset.m;if(navigator.share){navigator.share({text:t}).catch(()=>{});return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
 document.getElementById("f-start").value=new Date().toISOString().slice(0,10);
-if(st.started)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function openGift(){const b=document.getElementById('box');if(b.dataset.o)return;b.dataset.o=1;surprise();b.classList.add('shake');
@@ -114,3 +113,6 @@ function showWeighModal(){const m=document.getElementById('modal');m.innerHTML=`
 function saveModal(){const v=+document.getElementById('m-kg').value;if(!v||v<30||v>300){document.getElementById('m-msg').textContent='Escribe un peso entre 30 y 300 kg.';return}
   st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();closeModal();plan();document.getElementById('wbanner').scrollIntoView({block:'center',behavior:'smooth'})}
 function closeModal(later){if(later){st.wdismiss=hoy();save()}document.getElementById('modal').hidden=true}
+
+// Arranque: al final, cuando todo está definido
+if(st.started)plan();
