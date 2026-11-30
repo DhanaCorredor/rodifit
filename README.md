@@ -4,7 +4,7 @@
 
 👉 **Demo:** https://rodifit.vercel.app/
 
-RodiFit es una web app de entrenamiento para personas con lesión de rodilla que quieren seguir yendo al gimnasio y bajar de peso **sin impacto ni carga en la rodilla**. Incluye un plan de 30 días, seguro para cualquier rodilla, usando las máquinas habituales de un gimnasio tipo Basic-Fit.
+RodiFit es una web app de entrenamiento para personas con lesión de rodilla que quieren seguir yendo al gimnasio y bajar de peso **sin impacto ni carga en la rodilla**. Incluye un plan de 30 días, seguro para cualquier rodilla, usando las máquinas habituales de cualquier gimnasio.
 
 Nació como un regalo para un amigo con las rodillas lesionadas que no sabía qué máquinas usar.
 
