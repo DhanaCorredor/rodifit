@@ -9,10 +9,10 @@ function start(){if(!st.started)st={started:1,done:{}};save();plan()}
 function plan(){try{wl?.release()}catch(e){}wl=null;
   const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
   const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
-  document.getElementById("today").innerHTML=next?`<div class="today"><span class="eyebrow">Hoy toca</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
+  document.getElementById("today").innerHTML=next?`<div class="today"><span class="eyebrow">Mes ${(st.months||0)+1} · Hoy toca</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
     <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
-    :`<div class="today"><span class="eyebrow">¡Lo lograste!</span><h2>Plan completado 🏆</h2><p>30 días cuidando tus rodillas. Eres una máquina.</p></div>`;
+    :`<div class="today"><span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
   document.getElementById("pstats").innerHTML=`<div><b>${n}</b><span>días hechos</span></div><div><b>${Math.ceil((next||30)/7)}<small>/5</small></b><span>semana</span></div><div><b>${Math.round(n/30*100)}%</b><span>completado</span></div>`;
   let h="";for(let w=1;w<=5;w++){h+=`<h3 class="wk">Semana ${w}</h3><div class="cal">`;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
@@ -20,9 +20,9 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     h+="</div>"}
   document.getElementById("days").innerHTML=h;go("s4");
 }
-function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7),sets=w===1?2:w<4?3:4;
+function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
-    return {id,...e,dose:!e.r?(type==='cardio'?15+w*5:15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
+    return {id,...e,dose:!e.r?(type==='cardio'?Math.min(45,15+w*5):15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
 let cur={d:1,i:0};
 function openDay(d){cur={d,i:0};show();go("s5");lock()}
 function show(){const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
@@ -56,3 +56,6 @@ function surprise(){try{const A=new (window.AudioContext||window.webkitAudioCont
 }catch(e){}}
 function replayGift(){const b=document.getElementById('box');delete b.dataset.o;b.classList.remove('shake','open');
   document.getElementById('closed').hidden=false;const o=document.getElementById('opened');o.hidden=true;o.classList.remove('pop');go('s1')}
+function newMonth(){st.months=(st.months||0)+1;st.done={};save();plan()}
+function restartAsk(b){if(b.dataset.ok){st.done={};save();b.dataset.ok="";b.textContent="Reiniciar el mes";plan();return}
+  b.dataset.ok=1;b.textContent="¿Seguro? Se borra el progreso de este mes. Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Reiniciar el mes"},4000)}

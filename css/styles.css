@@ -97,3 +97,4 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chip{aspect-ratio:1;border-radius:12px;background:var(--card);border:2px solid transparent;color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:inherit;padding:0}
 .chip b{font-size:1rem}.chip span{font-size:.85rem}
 .chip.ok{background:var(--acc);color:#000}.chip.next{border-color:var(--acc);box-shadow:0 0 12px rgba(249,115,22,.5)}.chip.rest{opacity:.5}
+.link.dim{color:var(--mut);font-size:.85rem;margin-top:0;padding-top:0}
