@@ -37,6 +37,7 @@ const FRASES=[
  '¡Vamos mi negro, te estás poniendo divino! 🔥',
  'Tus rodillas están crujientes como tú 😂🦵',
  'Esdras, queremos ver esas tetas cuadradas jajajaj 💪😂',
+ 'Cree en ti mismo mmgvo, vive el proceso, disfruta tu caos mientras te estás poniendo divino ✨',
  'Cada sesión cuenta. Hoy has sumado una más 💪',
  'Tus rodillas te dan las gracias. Tu cuerpo también 🙌',
  'No hace falta saltar para avanzar. Lo estás demostrando 🔥',
