@@ -116,3 +116,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .done-card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:12vh}.done-card .big{font-size:5rem;line-height:1}
 .since{font-size:.9rem;margin:-4px 0 0}.since b{color:var(--txt)}
 .quote{font-size:1.25rem;font-weight:700;color:var(--txt);max-width:28ch;line-height:1.4;margin:8px 0 12px}
+/* Personalizar */
+.form{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:16px;padding:16px}
+.form .sub{margin-bottom:4px}.form label{font-size:.85rem;color:var(--mut)}
+.form input{width:100%;background:#000;color:var(--txt);border:2px solid #333;border-radius:12px;padding:12px;font:inherit;font-size:16px;margin-top:4px}
+.form input:focus{border-color:var(--acc);outline:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#s2>.form{animation:none}

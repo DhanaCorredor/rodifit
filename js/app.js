@@ -5,16 +5,16 @@ if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.sta
 history.replaceState({id:'s1'},'');addEventListener('popstate',e=>go(e.state?.id||'s1',false));
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-function start(){if(!st.started)st={started:1,done:{},start:new Date().toISOString().slice(0,10)};save();plan()}
+function start(){const v=id=>document.getElementById(id).value;if(!st.started)st={started:1,done:{},start:v("f-start")||new Date().toISOString().slice(0,10),peso0:+v("f-peso")||null,meta:+v("f-meta")||null};save();plan()}
 function plan(){try{wl?.release()}catch(e){}wl=null;
+  const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})},fut=st.start>new Date().toISOString().slice(0,10);
   const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
   const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
-  document.getElementById("today").innerHTML=next?`<div class="today"><span class="eyebrow">Mes ${(st.months||0)+1} · Hoy toca</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
+  document.getElementById("today").innerHTML=next?`<div class="today"><span class="eyebrow">${fut?"Empiezas el "+fd(0):"Mes "+((st.months||0)+1)+" · Hoy toca"}</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
     <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
     :`<div class="today"><span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
-  const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})};
-  document.getElementById("since").innerHTML=`📅 Empezaste el <b>${fd(0)}</b> · termina el <b>${fd(29)}</b>`;
+    document.getElementById("since").innerHTML=`📅 ${fut?"Empiezas":"Empezaste"} el <b>${fd(0)}</b> · termina el <b>${fd(29)}</b>${st.peso0?`<br>⚖️ Peso inicial <b>${st.peso0} kg</b>${st.meta?` · 🎯 objetivo <b>${st.meta} kg</b>`:""}`:""}`;
   document.getElementById("pstats").innerHTML=`<div><b>${n}</b><span>días hechos</span></div><div><b>${Math.ceil((next||30)/7)}<small>/5</small></b><span>semana</span></div><div><b>${Math.round(n/30*100)}%</b><span>completado</span></div>`;
   let h="";for(let w=1;w<=5;w++){h+=`<h3 class="wk">Semana ${w}</h3><div class="cal">`;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
@@ -55,6 +55,7 @@ function finish(){stopRest();st.done[cur.d]=true;save();if(!dayEx(cur.d).length)
   const n=Object.values(st.done).filter(Boolean).length;confetti();
   document.getElementById("ses").innerHTML=`<div class="done-card"><div class="big">🎉</div><h2>¡Sesión completada!</h2><p>Día ${cur.d} hecho · llevas ${n} de 30 este mes.</p><p class="quote">“${FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length]}”</p><button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
 let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
+document.getElementById("f-start").value=new Date().toISOString().slice(0,10);
 if(st.started)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
