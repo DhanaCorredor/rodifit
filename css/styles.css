@@ -182,3 +182,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @keyframes twinkle{50%{opacity:1;transform:scale(1.4)}}
 @keyframes tap{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.sparks i,.hint span{animation:none;opacity:.6}}
+/* Regalo abierto */
+#opened{position:relative}
+#opened::before{content:"";position:absolute;left:50%;top:38%;width:380px;height:380px;max-width:95vw;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(249,115,22,.22),transparent 65%);pointer-events:none;z-index:-1}
+#opened .gtitle{font-size:2rem}
+.gchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gchips span{background:var(--card);border:1px solid #7c2d12;color:var(--txt);border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:700}
+.cta{box-shadow:0 0 0 0 rgba(249,115,22,.6);animation:appear .5s var(--d) forwards,pulse 1.8s calc(var(--d) + .6s) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
+@media (prefers-reduced-motion:reduce){.cta{animation:none;opacity:1}}
