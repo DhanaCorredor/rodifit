@@ -36,6 +36,7 @@ const PH={gluteo:'Barbell_Hip_Thrust',abd:'Thigh_Abductor',add:'Thigh_Adductor',
 const FRASES=[
  '¡Vamos mi negro, te estás poniendo divino! 🔥',
  'Tus rodillas están crujientes como tú 😂🦵',
+ 'Esdras, queremos ver esas tetas cuadradas jajajaj 💪😂',
  'Cada sesión cuenta. Hoy has sumado una más 💪',
  'Tus rodillas te dan las gracias. Tu cuerpo también 🙌',
  'No hace falta saltar para avanzar. Lo estás demostrando 🔥',
