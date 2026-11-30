@@ -25,7 +25,7 @@ function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=
   return DAYS[type].e.map(id=>{const e=EX[id];
     return {id,...e,dose:!e.r?(type==='cardio'?Math.min(45,15+w*5):15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
 let cur={d:1,i:0};
-function openDay(d){cur={d,i:0};show();go("s5");lock()}
+function openDay(d){cur={d,i:0,t0:Date.now()};show();go("s5");lock()}
 function show(){stopRest();const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
   let h=`<div class="stop"><button class="icon" onclick="plan()" aria-label="Volver al plan">‹</button><div><small>Mes ${(st.months||0)+1} · Día ${d}</small><b>${D.n}</b></div></div>`;
   if(!L.length){const w=Math.ceil(d/7),T=[];for(let k=(w-1)*7+1;k<=Math.min(w*7,30);k++)if(dayEx(k).length)T.push(k);const hd=T.filter(k=>st.done[k]).length;
@@ -55,10 +55,21 @@ function doSet(b,s){b.classList.toggle('ok');if(!b.classList.contains('ok'))retu
   rti=setInterval(()=>{t--;f();if(t<=0){stopRest();try{navigator.vibrate?.([200,100,200])}catch(e){}beep()}},1000)}
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.6);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.6)}catch(e){}}
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
-function finish(){stopRest();st.done[cur.d]=true;save();if(!dayEx(cur.d).length)return plan();
-  const n=Object.values(st.done).filter(Boolean).length;confetti();
-  document.getElementById("ses").innerHTML=`<div class="done-card"><div class="big">🎉</div><h2>¡Sesión completada!</h2><p>Día ${cur.d} hecho · llevas ${n} de 30 este mes.</p><p class="quote">“${FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length]}”</p><button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
-let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
+function finish(){stopRest();st.done[cur.d]=true;save();const L=dayEx(cur.d);if(!L.length)return plan();
+  const n=Object.values(st.done).filter(Boolean).length,series=L.reduce((s,e)=>s+(e.dose.includes('×')?parseInt(e.dose):1),0),min=Math.max(1,Math.round((Date.now()-(cur.t0||Date.now()))/60000));
+  const nx=[...Array(30)].map((_,i)=>i+1).find(k=>!st.done[k]),N=nx&&DAYS[WEEK[(nx-1)%7]],frase=FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length];
+  const msg=`💪 ¡Día ${cur.d} de RodiFit hecho! ${L.length} ejercicios, ${series} series y ${min} min. Llevo ${n} de 30 este mes 🔥`;
+  confetti();
+  document.getElementById("ses").innerHTML=`<div class="win">
+    <div class="medal"><span>${cur.d}</span></div>
+    <p class="eyebrow acc">Día ${cur.d} de 30</p><h2>¡Sesión completada!</h2>
+    <div class="stats"><div><b>${L.length}</b><span>ejercicios</span></div><div><b>${series}</b><span>series</span></div><div><b>${min}</b><span>minutos</span></div></div>
+    <div class="qcard"><p class="quote">“${frase}”</p></div>
+    <div class="mbar"><div style="width:${n/30*100}%"></div></div><p class="mtxt">Llevas <b>${n} de 30</b> días este mes</p>
+    ${N?`<div class="nextc"><small>Próximo</small><b>Día ${nx} · ${N.n}</b></div>`:`<div class="nextc"><b>¡Has terminado el mes! 🏆</b></div>`}
+    <button class="btn sec" onclick="shareWin(this)" data-m="${msg.replace(/"/g,'&quot;')}">📲 Compartir por WhatsApp</button>
+    <button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
+function shareWin(b){const t=b.dataset.m;if(navigator.share){navigator.share({text:t}).catch(()=>{});return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
 document.getElementById("f-start").value=new Date().toISOString().slice(0,10);
 if(st.started)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});

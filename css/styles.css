@@ -157,3 +157,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ritem.ok{border-color:var(--acc)}.ritem.ok i{background:var(--acc);border-color:var(--acc);color:#000}
 @media (prefers-reduced-motion:reduce){.moon{animation:none}}
 .wkcard .segs i{background:#333}.wkcard .segs i.ok{background:var(--acc)}
+/* Sesión completada */
+.win{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-top:8px}
+.win h2{margin:0;font-size:1.8rem}.win .stats{width:100%}.win .btn{margin-top:0}
+.medal{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdba74,#f97316 55%,#c2410c);display:grid;place-items:center;box-shadow:0 0 0 6px #431407,0 0 40px rgba(249,115,22,.6);animation:medal .9s cubic-bezier(.3,1.6,.5,1) both}
+.medal span{font-size:2.6rem;font-weight:900;color:#000}
+@keyframes medal{from{transform:scale(0) rotate(-180deg)}}
+.qcard{background:#1f1206;border:1px solid #7c2d12;border-radius:16px;padding:16px;width:100%}.qcard .quote{margin:0 auto}
+.mbar{width:100%;height:10px;background:var(--card);border-radius:99px;overflow:hidden}.mbar div{height:100%;background:var(--acc);border-radius:99px}
+.mtxt{margin-top:-4px;font-size:.9rem}.mtxt b{color:var(--txt)}
+.nextc{width:100%;background:var(--card);border-radius:14px;padding:12px 14px;text-align:left}.nextc small{display:block;color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){.medal{animation:none}}
