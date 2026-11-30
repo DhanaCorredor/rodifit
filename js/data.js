@@ -35,6 +35,7 @@ const PH={gluteo:'Barbell_Hip_Thrust',abd:'Thigh_Abductor',add:'Thigh_Adductor',
 // Frases de motivación al terminar una sesión (una distinta cada día)
 const FRASES=[
  '¡Vamos mi negro, te estás poniendo divino! 🔥',
+ 'Tus rodillas están crujientes como tú 😂🦵',
  'Cada sesión cuenta. Hoy has sumado una más 💪',
  'Tus rodillas te dan las gracias. Tu cuerpo también 🙌',
  'No hace falta saltar para avanzar. Lo estás demostrando 🔥',
