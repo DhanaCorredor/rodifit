@@ -25,19 +25,33 @@ function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=
     return {id,...e,dose:!e.r?(type==='cardio'?Math.min(45,15+w*5):15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
 let cur={d:1,i:0};
 function openDay(d){cur={d,i:0};show();go("s5");lock()}
-function show(){const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
-  let h=`<button class="btn sec" style="margin:0 0 16px" onclick="plan()">‹ Volver al plan</button><h2 style="margin-bottom:4px">Día ${d} · ${D.n}</h2>`;
-  if(!L.length){h+=`<p>Hoy toca descansar. Si quieres, camina 20 min en llano.</p><button class="btn" onclick="finish()">Descanso hecho ✔</button>`}
-  else{const e=L[i];
-    h+=`<p>${i===0?'Calienta 5-10 min en bici. ':''}Descansa 60-90 s entre series.</p><div class="bar"><div style="width:${(i+1)/L.length*100}%"></div></div>
-    <p><b style="color:var(--acc)">Ejercicio ${i+1} de ${L.length}</b></p><h2 style="margin:8px 0">${e.n}</h2>
+function show(){stopRest();const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
+  let h=`<div class="stop"><button class="icon" onclick="plan()" aria-label="Volver al plan">‹</button><div><small>Mes ${(st.months||0)+1} · Día ${d}</small><b>${D.n}</b></div></div>`;
+  if(!L.length){h+=`<div class="done-card"><div class="big">😴</div><h2>Hoy toca descansar</h2><p>El músculo crece cuando descansas. Si te apetece, camina 20 min en llano.</p><button class="btn" onclick="finish()">Descanso hecho ✔</button></div>`}
+  else{const e=L[i],x=e.dose.split('×').map(s=>s.trim()),n=x.length>1?parseInt(x[0]):1,rest=/s$/.test(e.dose)?30:75;
+    h+=`<div class="segs">${L.map((_,k)=>`<i class="${k<i?'ok':k===i?'cur':''}"></i>`).join('')}</div>
+    <p class="eyebrow acc">Ejercicio ${i+1} de ${L.length}</p><h2 class="exn">${e.n}</h2>
+    <div class="chips">${e.mu.replace(/^Cardio: /,'Cardio, ').split(', ').map(m=>`<span>${m}</span>`).join('')}</div>
     <img class="fig" data-p="${PH[e.id]}" src="${IMG}${PH[e.id]}/0.jpg" alt="Persona haciendo ${e.n}">
-    <div class="day" style="padding:16px;margin-top:12px"><p>🏋️ <b style="color:var(--txt)">Máquina:</b> ${e.m}</p><p>💪 <b style="color:var(--txt)">Trabaja:</b> ${e.mu}</p><p>🔁 <b style="color:var(--txt)">Hacer:</b> ${e.dose}</p><p>💡 ${e.t}</p></div>
+    <div class="dose">${x.length>1?`<div><b>${n}</b><span>series</span></div><div><b>${x[1]}</b><span>${/s$/.test(x[1])?'por serie':'repeticiones'}</span></div>`:`<div style="grid-column:span 2"><b>${e.dose}</b><span>a ritmo cómodo</span></div>`}</div>
+    <div class="machine">🏋️ <b>Máquina:</b> ${e.m}</div>
+    ${n>1?`<p class="lbl">Toca cada serie al terminarla y empieza el descanso:</p><div class="sets">${[...Array(n)].map((_,k)=>`<button class="set" onclick="doSet(this,${rest})" aria-label="Serie ${k+1}">${k+1}</button>`).join('')}</div>`:''}
+    <div class="tip">💡 ${i===0?'Calienta 5-10 min en bici antes de empezar. ':''}${e.t}</div>
     <div class="nav">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
-    ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>`}
+    ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>
+    <div id="rest" hidden><span>Descanso</span><b id="rt"></b><button onclick="stopRest()">Saltar</button></div>`}
   el.innerHTML=h;scrollTo(0,0);pre(L,i)}
+let rti=null;
+function stopRest(){clearInterval(rti);rti=null;const r=document.getElementById('rest');if(r)r.hidden=true}
+function doSet(b,s){b.classList.toggle('ok');if(!b.classList.contains('ok'))return;
+  if([...document.querySelectorAll('.set')].every(x=>x.classList.contains('ok'))){stopRest();return}
+  stopRest();let t=s;const r=document.getElementById('rest'),o=document.getElementById('rt'),f=()=>{o.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};f();r.hidden=false;
+  rti=setInterval(()=>{t--;f();if(t<=0){stopRest();try{navigator.vibrate?.([200,100,200])}catch(e){}beep()}},1000)}
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.6);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.6)}catch(e){}}
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
-function finish(){st.done[cur.d]=true;save();plan()}
+function finish(){stopRest();st.done[cur.d]=true;save();if(!dayEx(cur.d).length)return plan();
+  const n=Object.values(st.done).filter(Boolean).length;confetti();
+  document.getElementById("ses").innerHTML=`<div class="done-card"><div class="big">🎉</div><h2>¡Sesión completada!</h2><p>Día ${cur.d} hecho · llevas ${n} de 30 este mes.</p><p>Tus rodillas y tú, cada día más fuertes 💪</p><button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
 let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
 if(st.started)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
