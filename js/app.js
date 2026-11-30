@@ -28,7 +28,12 @@ let cur={d:1,i:0};
 function openDay(d){cur={d,i:0};show();go("s5");lock()}
 function show(){stopRest();const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
   let h=`<div class="stop"><button class="icon" onclick="plan()" aria-label="Volver al plan">‹</button><div><small>Mes ${(st.months||0)+1} · Día ${d}</small><b>${D.n}</b></div></div>`;
-  if(!L.length){h+=`<div class="done-card"><div class="big">😴</div><h2>Hoy toca descansar</h2><p>El músculo crece cuando descansas. Si te apetece, camina 20 min en llano.</p><button class="btn" onclick="finish()">Descanso hecho ✔</button></div>`}
+  if(!L.length){const w=Math.ceil(d/7),T=[];for(let k=(w-1)*7+1;k<=Math.min(w*7,30);k++)if(dayEx(k).length)T.push(k);const hd=T.filter(k=>st.done[k]).length;
+    const R=[["🚶","Camina 20-30 min en llano","Activa la circulación sin cargar la rodilla"],["🧘","Estira 10 min","Glúteo, femoral, gemelo y espalda, sin rebotes"],["💧","Bebe 2 litros de agua","Ayuda a recuperar y a quitar el hambre"],["🍗","Proteína en cada comida","Huevos, pollo, pescado, legumbres o yogur"],["😴","Duerme 7-8 horas","Mientras duermes, el músculo se repara"]];
+    h+=`<div class="rest-hero"><div class="moon">😴</div><h2>Hoy toca descansar</h2><p>El músculo no crece en el gimnasio: crece cuando descansas.</p></div>
+    <div class="wkcard"><b>${hd} de ${T.length}</b><span>sesiones hechas en la semana ${w}</span><div class="segs">${T.map(k=>`<i class="${st.done[k]?"ok":""}"></i>`).join("")}</div></div>
+    <h3 class="wk">Descanso activo (opcional)</h3><div class="rlist">${R.map(([e,t,s])=>`<button class="ritem" onclick="this.classList.toggle('ok')"><span>${e}</span><div><b>${t}</b><small>${s}</small></div><i>✓</i></button>`).join("")}</div>
+    <div class="nav"><button class="btn" onclick="finish()">Descanso hecho ✔</button></div>`}
   else{const e=L[i],x=e.dose.split('×').map(s=>s.trim()),n=x.length>1?parseInt(x[0]):1,rest=/s$/.test(e.dose)?30:75;
     h+=`<div class="segs">${L.map((_,k)=>`<i class="${k<i?'ok':k===i?'cur':''}"></i>`).join('')}</div>
     <p class="eyebrow acc">Ejercicio ${i+1} de ${L.length}</p><h2 class="exn">${e.n}</h2>

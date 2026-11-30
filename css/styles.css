@@ -145,3 +145,15 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mcard .big{font-size:3rem;line-height:1}.mcard h2{margin:0}
 .mcard input{width:100%;background:#000;color:var(--txt);border:2px solid #333;border-radius:12px;padding:14px;font:inherit;font-size:18px;text-align:center}
 .mcard input:focus{border-color:var(--acc);outline:none}.mcard .btn{margin-top:0}
+/* Descanso */
+.rest-hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 8px}
+.moon{font-size:4.5rem;line-height:1;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.wkcard{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0 4px}.wkcard b{font-size:1.4rem;color:var(--acc)}.wkcard span{color:var(--mut);font-size:.9rem;margin-left:6px}.wkcard .segs{margin:10px 0 0}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ritem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px 14px;color:var(--txt);font:inherit;cursor:pointer}
+.ritem span{font-size:1.6rem}.ritem div{flex:1}.ritem b{display:block}.ritem small{color:var(--mut)}
+.ritem i{font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid #444;display:grid;place-items:center;color:transparent;font-weight:900}
+.ritem.ok{border-color:var(--acc)}.ritem.ok i{background:var(--acc);border-color:var(--acc);color:#000}
+@media (prefers-reduced-motion:reduce){.moon{animation:none}}
+.wkcard .segs i{background:#333}.wkcard .segs i.ok{background:var(--acc)}
