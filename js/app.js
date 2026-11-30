@@ -61,19 +61,23 @@ function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
 function finish(){stopRest();st.done[cur.d]=true;save();const L=dayEx(cur.d);if(!L.length)return plan();
   const n=Object.values(st.done).filter(Boolean).length,series=L.reduce((s,e)=>s+(e.dose.includes('×')?parseInt(e.dose):1),0),min=Math.max(1,Math.round((Date.now()-(cur.t0||Date.now()))/60000));
-  const nx=[...Array(30)].map((_,i)=>i+1).find(k=>!st.done[k]),N=nx&&DAYS[WEEK[(nx-1)%7]],frase=FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length];
-  const msg=`💪 ¡Día ${cur.d} de RodiFit hecho! ${L.length} ejercicios, ${series} series y ${min} min. Llevo ${n} de 30 este mes 🔥`;
+  const frase=FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length];
   confetti();
-  document.getElementById("ses").innerHTML=`<div class="win">
-    <div class="medal"><span>${cur.d}</span></div>
-    <p class="eyebrow acc">Día ${cur.d} de 30</p><h2>¡Sesión completada!</h2>
-    <div class="stats"><div><b>${L.length}</b><span>ejercicios</span></div><div><b>${series}</b><span>series</span></div><div><b>${min}</b><span>minutos</span></div></div>
-    <div class="qcard"><p class="quote">“${frase}”</p></div>
-    <div class="mbar"><div style="width:${n/30*100}%"></div></div><p class="mtxt">Llevas <b>${n} de 30</b> días este mes</p>
-    ${N?`<div class="nextc"><small>Próximo</small><b>Día ${nx} · ${N.n}</b></div>`:`<div class="nextc"><b>¡Has terminado el mes! 🏆</b></div>`}
-    <button class="btn sec" onclick="shareWin(this)" data-m="${msg.replace(/"/g,'&quot;')}">📲 Compartir por WhatsApp</button>
-    <button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
-function shareWin(b){const t=b.dataset.m;if(navigator.share){navigator.share({text:t}).catch(()=>{});return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
+  const pc=Math.round(n/30*100),off=(603*(1-n/30)).toFixed(1);
+  document.getElementById("ses").innerHTML=`<div class="win3">
+    <div class="ringwrap"><svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs>
+      <circle cx="110" cy="110" r="96" class="rbg"/><circle cx="110" cy="110" r="96" class="rfg" style="--off:${off}"/></svg><div id="winav" class="winav"></div></div>
+    <p class="eyebrow acc">Día ${cur.d} completado</p>
+    <h2 class="quote2" id="tw" aria-label="${frase.replace(/"/g,"&quot;")}"></h2>
+    <div class="kpis"><div><b data-c="${L.length}">0</b><span>ejercicios</span></div><div><b data-c="${series}">0</b><span>series</span></div><div><b data-c="${min}">0</b><span>minutos</span></div><div><b data-c="${pc}" data-s="%">0</b><span>del mes</span></div></div>
+    <button class="btn shine" onclick="plan()">Volver al plan</button></div>`;
+  const sv=document.querySelector(".esd");if(sv){const c=sv.cloneNode(true);c.querySelectorAll(".old,.cane,.head>defs,.head>circle[fill^='url']").forEach(x=>x.remove());c.classList.add("esd-win");c.removeAttribute("width");document.getElementById("winav").appendChild(c)}
+  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,tw=document.getElementById("tw"),ch=Array.from(frase);
+  if(rm)tw.textContent=frase;else{let k=0;const ti=setInterval(()=>{tw.textContent=ch.slice(0,++k).join("");if(k>=ch.length)clearInterval(ti)},Math.max(25,1100/ch.length))}
+  document.querySelectorAll(".kpis b").forEach(b=>{const to=+b.dataset.c,s=b.dataset.s||"";if(rm){b.textContent=to+s;return}const t0=performance.now();
+    const step=t=>{const p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);b.textContent=Math.round(to*e)+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  scrollTo(0,0)}
+let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
 document.getElementById("f-start").value=lday();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
