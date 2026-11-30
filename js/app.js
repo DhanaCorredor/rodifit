@@ -10,16 +10,16 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
   const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})},fut=st.start>new Date().toISOString().slice(0,10);
   const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
   const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
-  document.getElementById("today").innerHTML=next?`<div class="today"><span class="eyebrow">${fut?"Empiezas el "+fd(0):"Mes "+((st.months||0)+1)+" · Hoy toca"}</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
+  const wp=wpill();document.getElementById("today").innerHTML=next?`<div class="today">${wp}<span class="eyebrow">${fut?"Empiezas el "+fd(0):"Mes "+((st.months||0)+1)+" · Hoy toca"}</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
     <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
-    :`<div class="today"><span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
+    :`<div class="today">${wp}<span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
   document.getElementById("pstats").innerHTML=`<div><b>${n}</b><span>días hechos</span></div><div><b>${Math.ceil((next||30)/7)}<small>/5</small></b><span>semana</span></div><div><b>${Math.round(n/30*100)}%</b><span>completado</span></div>`;
   let h="";for(let w=1;w<=5;w++){h+=`<h3 class="wk">Semana ${w}</h3><div class="cal">`;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
       h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${nm(d)}${done[d]?", hecho":""}"><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
     h+="</div>"}
-  document.getElementById("days").innerHTML=h;renderPeso("wbanner",false);go("s4");if(pesoDue()&&st.wdismiss!==hoy())showWeighModal();
+  document.getElementById("days").innerHTML=h;go("s4");if(pesoDue()&&st.wdismiss!==hoy())showWeighModal();
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
@@ -111,8 +111,10 @@ function showWeighModal(){const m=document.getElementById('modal');m.innerHTML=`
   <input type="number" id="m-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><p id="m-msg" class="wmsg"></p>
   <button class="btn" onclick="saveModal()">Guardar peso</button><button class="link dim" onclick="closeModal(true)">Ahora no</button></div>`;m.hidden=false;setTimeout(()=>document.getElementById('m-kg').focus(),300)}
 function saveModal(){const v=+document.getElementById('m-kg').value;if(!v||v<30||v>300){document.getElementById('m-msg').textContent='Escribe un peso entre 30 y 300 kg.';return}
-  st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();closeModal();plan();document.getElementById('wbanner').scrollIntoView({block:'center',behavior:'smooth'})}
+  st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();closeModal();plan()}
 function closeModal(later){if(later){st.wdismiss=hoy();save()}document.getElementById('modal').hidden=true}
+function wpill(){const S=[...(st.peso0?[{f:st.start,kg:st.peso0}]:[]),...(st.pesos||[])].sort((a,b)=>a.f<b.f?-1:1);if(!S.length)return "";
+  const l=S[S.length-1].kg,d=+(S[0].kg-l).toFixed(1);return `<button class="wpill" onclick="openSettings()" aria-label="Ver peso">⚖️ ${fmt(l)} kg${d>0?" · −"+fmt(d):""}</button>`}
 
 // Arranque: al final, cuando todo está definido
 if(st.started)plan();

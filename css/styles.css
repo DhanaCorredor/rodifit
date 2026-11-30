@@ -168,3 +168,5 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mtxt{margin-top:-4px;font-size:.9rem}.mtxt b{color:var(--txt)}
 .nextc{width:100%;background:var(--card);border-radius:14px;padding:12px 14px;text-align:left}.nextc small{display:block;color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.medal{animation:none}}
+.today{position:relative}.today .eyebrow{padding-right:120px}
+.wpill{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.25);color:#000;border:0;border-radius:99px;padding:4px 10px;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}
