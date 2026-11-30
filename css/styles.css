@@ -52,3 +52,20 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.box,.wave,.pop,#confetti i{animation:none!important}.box .lid{transition:none}#confetti{display:none}}
 .link{background:none;border:0;color:var(--acc);font-size:1rem;padding:16px;margin-top:8px;cursor:pointer;text-decoration:underline}
+/* Transformación de Esdras */
+#opened{flex:1;justify-content:center}
+.esd{max-width:80vw;height:auto;overflow:visible}
+.esd g{transform-box:view-box}
+.esd .fit{opacity:0;transform-origin:100px 190px;animation:appear .5s 2.1s forwards,bounce .5s 2.7s 4 alternate}
+.esd .arms{transform-origin:100px 102px}
+.esd .old{animation:drop .7s 1.9s forwards}
+.esd .cane{transform-origin:154px 160px;animation:caneFly 1s 1.1s forwards}
+.esd .wave{animation:wave 1.2s ease-in-out 2}
+.bubble{position:relative;background:#fff;color:#000;font-weight:700;border-radius:16px;padding:10px 16px;opacity:0;animation:appear .5s 2.7s forwards}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+.seq{opacity:0;animation:appear .5s var(--d) forwards}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes drop{to{opacity:0;transform:translateY(70px)}}
+@keyframes caneFly{to{opacity:0;transform:translate(120px,-90px) rotate(300deg)}}
+@keyframes bounce{to{transform:translateY(-6px) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.esd .old,.esd .cane{display:none}.esd .fit,.bubble,.seq{opacity:1;animation:none!important}}

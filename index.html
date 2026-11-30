@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <title>RodiFit</title>
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=10">
 </head>
 <body>
 
@@ -33,26 +33,42 @@
     <p>Toca la caja para abrirlo</p>
   </div>
   <div id="opened" class="gstage" hidden>
-    <svg viewBox="0 0 200 200" width="190" style="display:block;margin:0 auto" aria-label="Esdras de viejito saludando">
-      <ellipse cx="100" cy="192" rx="60" ry="6" fill="#000" opacity=".3"/>
-      <rect x="80" y="140" width="14" height="48" rx="6" fill="#475569"/><rect x="106" y="140" width="14" height="48" rx="6" fill="#475569"/>
-      <ellipse cx="86" cy="188" rx="12" ry="5" fill="#78350f"/><ellipse cx="114" cy="188" rx="12" ry="5" fill="#78350f"/>
-      <path d="M70 150 Q68 95 100 92 Q132 95 130 150 Z" fill="#a16207"/>
-      <g class="wave"><path d="M70 110 Q50 120 46 95" stroke="#6b4226" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <circle cx="45" cy="90" r="7" fill="#6b4226"/></g>
-      <path d="M130 112 L150 130" stroke="#a16207" stroke-width="10" stroke-linecap="round"/>
-      <path d="M152 128 L156 188 M152 128 Q150 118 160 118" stroke="#713f12" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <circle cx="100" cy="66" r="28" fill="#6b4226"/>
-      <path d="M74 60 Q72 40 88 42 M126 60 Q128 40 112 42" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M80 74 Q100 112 120 74 Q100 84 80 74 Z" fill="#111"/>
-      <circle cx="90" cy="62" r="7" fill="#000" fill-opacity=".4" stroke="#000" stroke-width="3.5"/><circle cx="110" cy="62" r="7" fill="#000" fill-opacity=".4" stroke="#000" stroke-width="3.5"/>
-      <line x1="97" y1="62" x2="103" y2="62" stroke="#000" stroke-width="3.5"/>
-      <circle cx="90" cy="62" r="2" fill="#fff"/><circle cx="110" cy="62" r="2" fill="#fff"/>
-      <path d="M92 80 Q100 86 108 80" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <div class="bubble">¿Mis rodillas? Listas para el gym 😎</div>
+    <svg class="esd" viewBox="0 0 200 205" width="260" role="img" aria-label="Esdras tira el bastón y se pone en forma">
+      <ellipse cx="100" cy="196" rx="60" ry="6" fill="#fff" opacity=".08"/>
+      <g class="fit">
+        <rect x="82" y="160" width="12" height="28" rx="5" fill="#6b4226"/><rect x="106" y="160" width="12" height="28" rx="5" fill="#6b4226"/>
+        <ellipse cx="88" cy="190" rx="13" ry="6" fill="#fff"/><ellipse cx="112" cy="190" rx="13" ry="6" fill="#fff"/>
+        <rect x="76" y="144" width="48" height="24" rx="5" fill="#111" stroke="#333"/>
+        <path d="M74 98Q100 88 126 98L122 148H78Z" fill="#f97316"/>
+        <g class="arms" stroke="#6b4226" stroke-linecap="round" fill="none">
+          <path d="M78 102L52 104" stroke-width="13"/><path d="M52 104L47 76" stroke-width="11"/>
+          <path d="M122 102L148 104" stroke-width="13"/><path d="M148 104L153 76" stroke-width="11"/>
+          <circle cx="62" cy="98" r="7" fill="#6b4226" stroke="none"/><circle cx="138" cy="98" r="7" fill="#6b4226" stroke="none"/>
+          <circle cx="46" cy="70" r="8" fill="#6b4226" stroke="none"/><circle cx="154" cy="70" r="8" fill="#6b4226" stroke="none"/>
+        </g>
+      </g>
+      <g class="old">
+        <rect x="80" y="140" width="14" height="48" rx="6" fill="#475569"/><rect x="106" y="140" width="14" height="48" rx="6" fill="#475569"/>
+        <ellipse cx="86" cy="190" rx="12" ry="5" fill="#78350f"/><ellipse cx="114" cy="190" rx="12" ry="5" fill="#78350f"/>
+        <path d="M70 150Q68 95 100 92Q132 95 130 150Z" fill="#a16207"/>
+        <g class="wave"><path d="M72 110Q50 120 46 95" stroke="#a16207" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="45" cy="90" r="7" fill="#6b4226"/></g>
+        <path d="M128 112L148 130" stroke="#a16207" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="131" r="6" fill="#6b4226"/>
+      </g>
+      <g class="cane"><path d="M152 128L156 190M152 128Q150 118 160 118" stroke="#713f12" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <g class="head">
+        <circle cx="100" cy="62" r="28" fill="#6b4226"/>
+        <path d="M74 56Q72 34 100 34Q128 34 126 56Q120 42 100 42Q80 42 74 56Z" fill="#111"/>
+        <path d="M78 70Q100 112 122 70Q100 82 78 70Z" fill="#111"/>
+        <circle cx="90" cy="60" r="7" fill="#000" fill-opacity=".4" stroke="#000" stroke-width="3.5"/><circle cx="110" cy="60" r="7" fill="#000" fill-opacity=".4" stroke="#000" stroke-width="3.5"/>
+        <line x1="97" y1="60" x2="103" y2="60" stroke="#000" stroke-width="3.5"/>
+        <circle cx="90" cy="60" r="2" fill="#fff"/><circle cx="110" cy="60" r="2" fill="#fff"/>
+        <path d="M92 79Q100 86 108 79" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </g>
     </svg>
-    <h1>¡Vamos a adelgazar juntos! 💪</h1>
-    <p style="font-size:1.1rem">Tu plan de entrenamiento, cuidando tus rodillas.</p>
-    <button class="btn" onclick="go('s2')">Ver mi plan →</button>
+    <h1 class="seq" style="--d:3s">¡Vamos a adelgazar juntos! 💪</h1>
+    <p class="seq" style="font-size:1.1rem;--d:3.3s">Tu plan de entrenamiento, cuidando tus rodillas.</p>
+    <button class="btn seq" style="--d:3.6s" onclick="go('s2')">Ver mi plan →</button>
   </div>
   <div></div>
   <div id="confetti" aria-hidden="true"></div>
@@ -88,7 +104,7 @@
 
 <section class="screen" id="s5"><div id="ses"></div></section>
 
-<script src="js/data.js?v=9"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/data.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>
