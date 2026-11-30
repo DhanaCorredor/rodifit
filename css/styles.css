@@ -301,3 +301,20 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #ses .nav .btn:not(.sec)::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3s 1.5s infinite}
 #ses .nav .btn.sec{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 @media (prefers-reduced-motion:reduce){#s5::before,#s5::after,#ses>*,.set.ok,#ses .nav .btn::after{animation:none!important}}
+/* Inicio v3: moderno */
+#s2{position:relative}
+#s2::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(249,115,22,.08) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(249,115,22,.08) 1px,transparent 1px) 0 0/34px 34px;-webkit-mask-image:radial-gradient(circle at 50% 18%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 18%,#000,transparent 70%);animation:gridmove 6s linear infinite}
+#s2::after{content:"";position:fixed;left:50%;top:14%;width:460px;height:460px;max-width:120vw;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(249,115,22,.25),transparent 60%);z-index:-1;pointer-events:none;animation:breathe 4s ease-in-out infinite}
+.hero-mark{animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 28px rgba(249,115,22,.6))}
+.brand{background:linear-gradient(90deg,#fff 0,#fff 40%,#fdba74 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s 1s ease-in-out infinite}
+.brand i{-webkit-text-fill-color:var(--acc);text-shadow:0 0 18px rgba(249,115,22,.5)}
+@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+.form{background:rgba(255,255,255,.04);border:1px solid rgba(249,115,22,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.form input,.wadd input{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.12);transition:border-color .2s,box-shadow .2s}
+.form input:focus,.wadd input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(249,115,22,.25),0 0 18px rgba(249,115,22,.35)}
+.qd button{background:rgba(255,255,255,.05);border-color:rgba(249,115,22,.35);transition:background .2s}
+.wcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wchart polyline{filter:drop-shadow(0 0 5px #f97316)}
+#s2 .nav .btn{position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(249,115,22,.35)}
+#s2 .nav .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3s 1.5s infinite}
+@media (prefers-reduced-motion:reduce){#s2::before,#s2::after,.hero-mark,.brand,#s2 .nav .btn::after{animation:none}}
