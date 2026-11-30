@@ -115,3 +115,4 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #rest b{font-size:1.8rem;font-variant-numeric:tabular-nums}#rest button{background:#000;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:700;font-size:1rem}
 .done-card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:12vh}.done-card .big{font-size:5rem;line-height:1}
 .since{font-size:.9rem;margin:-4px 0 0}.since b{color:var(--txt)}
+.quote{font-size:1.25rem;font-weight:700;color:var(--txt);max-width:28ch;line-height:1.4;margin:8px 0 12px}

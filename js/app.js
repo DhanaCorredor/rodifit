@@ -53,7 +53,7 @@ function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
 function finish(){stopRest();st.done[cur.d]=true;save();if(!dayEx(cur.d).length)return plan();
   const n=Object.values(st.done).filter(Boolean).length;confetti();
-  document.getElementById("ses").innerHTML=`<div class="done-card"><div class="big">🎉</div><h2>¡Sesión completada!</h2><p>Día ${cur.d} hecho · llevas ${n} de 30 este mes.</p><p>Tus rodillas y tú, cada día más fuertes 💪</p><button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
+  document.getElementById("ses").innerHTML=`<div class="done-card"><div class="big">🎉</div><h2>¡Sesión completada!</h2><p>Día ${cur.d} hecho · llevas ${n} de 30 este mes.</p><p class="quote">“${FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length]}”</p><button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
 let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
 if(st.started)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});

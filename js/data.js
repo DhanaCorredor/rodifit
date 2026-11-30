@@ -32,3 +32,27 @@ const WEEK=['pierna','torso','cardio','pierna2','torso','rest','rest'];
 // Fotos reales (inicio/final) de free-exercise-db, dominio público
 const IMG='assets/img/exercises/';
 const PH={gluteo:'Barbell_Hip_Thrust',abd:'Thigh_Abductor',add:'Thigh_Adductor',rdl:'Stiff-Legged_Dumbbell_Deadlift',gemelo:'Seated_Calf_Raise',puente:'Butt_Lift_Bridge',chest:'Leverage_Chest_Press',jalon:'Wide-Grip_Lat_Pulldown',remo:'Seated_Cable_Rows',hombro:'Leverage_Shoulder_Press',pec:'Butterfly',biceps:'Standing_Biceps_Cable_Curl',triceps:'Triceps_Pushdown_-_Rope_Attachment',face:'Face_Pull',plancha:'Plank',crunch:'Ab_Crunch_Machine',bici:'Bicycling_Stationary',cuerdas:'Battling_Ropes',circulos:'Arm_Circles'};
+// Frases de motivación al terminar una sesión (una distinta cada día)
+const FRASES=[
+ 'Cada sesión cuenta. Hoy has sumado una más 💪',
+ 'Tus rodillas te dan las gracias. Tu cuerpo también 🙌',
+ 'No hace falta saltar para avanzar. Lo estás demostrando 🔥',
+ 'Lo difícil era venir. Y has venido 👏',
+ 'Un día más fuerte que ayer 💥',
+ 'La constancia gana a la intensidad. Sigue así 🐢➡️🏆',
+ 'Hoy entrenaste cuando podías poner excusas. Eso es carácter 😎',
+ 'Paso a paso, kilo a kilo 📉',
+ 'Tu yo del mes que viene te lo va a agradecer 🙏',
+ 'Cuidar tus rodillas también es entrenar con cabeza 🧠',
+ 'Esto ya no es motivación, es disciplina 🔒',
+ 'Sudado y orgulloso. Así se hace 💦',
+ 'Cada repetición te acerca a tu objetivo 🎯',
+ 'Descansa bien hoy: el músculo crece cuando descansas 😴',
+ '¡Vamos juntos! Uno menos para terminar el mes 🤝',
+ 'No es suerte, es trabajo. Y lo estás haciendo 🛠️',
+ 'Más fuerte, más ligero, más tú ⚡',
+ 'Si fuera fácil, todos lo harían. Tú lo estás haciendo 🥇',
+ 'Bebe agua y come rico y sano: el gimnasio es solo la mitad 🥗',
+ 'Hoy ganaste tú, no la pereza 🛋️❌',
+ 'Tus rodillas y tú, cada día más fuertes 🦵💪'
+];
