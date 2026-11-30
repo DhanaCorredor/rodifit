@@ -206,3 +206,4 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chip small{font-size:.6rem;color:var(--mut);text-transform:uppercase;line-height:1}.chip.ok small{color:#431407}
 .chip.now{position:relative}.chip.now::after{content:"hoy";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:#fff;color:#000;font-size:.55rem;font-weight:900;border-radius:99px;padding:0 5px;line-height:1.4}
 .legend{font-size:.75rem;text-align:center;margin-top:12px}
+.claim{white-space:nowrap;font-size:clamp(.95rem,4.5vw,1.2rem)}
