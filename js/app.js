@@ -1,11 +1,11 @@
 // Lógica de la app: navegación, plan de 30 días y sesiones
 let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
-if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};
+if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.started&&!st.start)st.start=new Date().toISOString().slice(0,10);
 history.replaceState({id:'s1'},'');addEventListener('popstate',e=>go(e.state?.id||'s1',false));
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-function start(){if(!st.started)st={started:1,done:{}};save();plan()}
+function start(){if(!st.started)st={started:1,done:{},start:new Date().toISOString().slice(0,10)};save();plan()}
 function plan(){try{wl?.release()}catch(e){}wl=null;
   const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
   const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
@@ -13,6 +13,8 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
     <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
     :`<div class="today"><span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
+  const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})};
+  document.getElementById("since").innerHTML=`📅 Empezaste el <b>${fd(0)}</b> · termina el <b>${fd(29)}</b>`;
   document.getElementById("pstats").innerHTML=`<div><b>${n}</b><span>días hechos</span></div><div><b>${Math.ceil((next||30)/7)}<small>/5</small></b><span>semana</span></div><div><b>${Math.round(n/30*100)}%</b><span>completado</span></div>`;
   let h="";for(let w=1;w<=5;w++){h+=`<h3 class="wk">Semana ${w}</h3><div class="cal">`;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
@@ -70,6 +72,6 @@ function surprise(){try{const A=new (window.AudioContext||window.webkitAudioCont
 }catch(e){}}
 function replayGift(){const b=document.getElementById('box');delete b.dataset.o;b.classList.remove('shake','open');
   document.getElementById('closed').hidden=false;const o=document.getElementById('opened');o.hidden=true;o.classList.remove('pop');go('s1')}
-function newMonth(){st.months=(st.months||0)+1;st.done={};save();plan()}
-function restartAsk(b){if(b.dataset.ok){st.done={};save();b.dataset.ok="";b.textContent="Reiniciar el mes";plan();return}
+function newMonth(){st.months=(st.months||0)+1;st.done={};st.start=new Date().toISOString().slice(0,10);save();plan()}
+function restartAsk(b){if(b.dataset.ok){st.done={};st.start=new Date().toISOString().slice(0,10);save();b.dataset.ok="";b.textContent="Reiniciar el mes";plan();return}
   b.dataset.ok=1;b.textContent="¿Seguro? Se borra el progreso de este mes. Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Reiniciar el mes"},4000)}
