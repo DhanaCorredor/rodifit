@@ -7,7 +7,7 @@ const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 document.getElementById('opts').innerHTML=Object.entries(INJ).map(([k,v])=>`<button class="opt" onclick="pick('${k}')"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
 function pick(k){st={inj:k,done:{}};save();plan()}
-function reset(){st={};save();go('s3')}
+function reset(){st={};save();go('s2')}
 function plan(){try{wl?.release()}catch(e){}wl=null;
   const inj=st.inj;document.getElementById('pl').textContent='Adaptado a: '+INJ[inj].n+'. Toca un día para empezar la sesión.';
   let h='';
