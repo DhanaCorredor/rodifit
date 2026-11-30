@@ -191,3 +191,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .cta{box-shadow:0 0 0 0 rgba(249,115,22,.6);animation:appear .5s var(--d) forwards,pulse 1.8s calc(var(--d) + .6s) infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 14px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
 @media (prefers-reduced-motion:reduce){.cta{animation:none;opacity:1}}
+/* Inicio v2 */
+.qd{display:flex;gap:6px;flex-wrap:wrap}.qd button{background:#000;color:var(--txt);border:1px solid #444;border-radius:99px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}.qd button:active{background:var(--acc);color:#000}
+.fhint{font-size:.85rem;min-height:1.2em}.fhint b{color:var(--txt)}
+#s2 .note{background:none;color:var(--mut);font-size:.8rem;text-align:center;padding:0;margin:0}
+#s2 .nav{margin-top:4px}#s2 .nav .btn{margin:0}
+#s2 .hero{padding-top:0}.hero-mark{width:96px;height:96px}

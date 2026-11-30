@@ -1,13 +1,14 @@
 // Lógica de la app: navegación, plan de 30 días y sesiones
+function lday(x=new Date()){return new Date(x-x.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
-if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.started&&!st.start)st.start=new Date().toISOString().slice(0,10);
+if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.started&&!st.start)st.start=lday();
 history.replaceState({id:'s1'},'');addEventListener('popstate',e=>go(e.state?.id||'s1',false));
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-function start(){const v=id=>document.getElementById(id).value;if(st.started){st.start=v("f-start")||st.start;st.peso0=+v("f-peso")||null;st.meta=+v("f-meta")||null;save();return plan()}st={started:1,done:{},start:v("f-start")||new Date().toISOString().slice(0,10),peso0:+v("f-peso")||null,meta:+v("f-meta")||null};save();plan()}
+function start(){const v=id=>document.getElementById(id).value;if(st.started){st.start=v("f-start")||st.start;st.peso0=+v("f-peso")||null;st.meta=+v("f-meta")||null;save();return plan()}st={started:1,done:{},start:v("f-start")||lday(),peso0:+v("f-peso")||null,meta:+v("f-meta")||null};save();plan()}
 function plan(){try{wl?.release()}catch(e){}wl=null;
-  const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})},fut=st.start>new Date().toISOString().slice(0,10);
+  const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})},fut=st.start>lday();
   const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
   const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
   const wp=wpill();document.getElementById("today").innerHTML=next?`<div class="today">${wp}<span class="eyebrow">${fut?"Empiezas el "+fd(0):"Mes "+((st.months||0)+1)+" · Hoy toca"}</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
@@ -70,7 +71,7 @@ function finish(){stopRest();st.done[cur.d]=true;save();const L=dayEx(cur.d);if(
     <button class="btn sec" onclick="shareWin(this)" data-m="${msg.replace(/"/g,'&quot;')}">📲 Compartir por WhatsApp</button>
     <button class="btn" onclick="plan()">Volver al plan</button></div>`;scrollTo(0,0)}
 function shareWin(b){const t=b.dataset.m;if(navigator.share){navigator.share({text:t}).catch(()=>{});return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').forEach(i=>i.src=IMG+i.dataset.p+'/'+fr+'.jpg')},1200);
-document.getElementById("f-start").value=new Date().toISOString().slice(0,10);
+document.getElementById("f-start").value=lday();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function openGift(){const b=document.getElementById('box');if(b.dataset.o)return;b.dataset.o=1;surprise();b.classList.add('shake');
@@ -87,11 +88,11 @@ function surprise(){try{const A=new (window.AudioContext||window.webkitAudioCont
 }catch(e){}}
 function replayGift(){const b=document.getElementById('box');delete b.dataset.o;b.classList.remove('shake','open');
   document.getElementById('closed').hidden=false;const o=document.getElementById('opened');o.hidden=true;o.classList.remove('pop');go('s1')}
-function newMonth(){st.months=(st.months||0)+1;st.done={};st.start=new Date().toISOString().slice(0,10);save();plan()}
-function restartAsk(b){if(b.dataset.ok){st.done={};st.start=new Date().toISOString().slice(0,10);save();b.dataset.ok="";b.textContent="Reiniciar el mes";plan();return}
+function newMonth(){st.months=(st.months||0)+1;st.done={};st.start=lday();save();plan()}
+function restartAsk(b){if(b.dataset.ok){st.done={};st.start=lday();save();b.dataset.ok="";b.textContent="Reiniciar el mes";plan();return}
   b.dataset.ok=1;b.textContent="¿Seguro? Se borra el progreso de este mes. Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Reiniciar el mes"},4000)}
 // Peso semanal
-const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1}),hoy=()=>new Date().toISOString().slice(0,10);
+const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1}),hoy=()=>lday();
 function renderPeso(id='peso',input=true){const el=document.getElementById(id);if(!el)return;if(!st.started){el.innerHTML='';return}
   const S=[...(st.peso0?[{f:st.start,kg:st.peso0}]:[]),...(st.pesos||[])].sort((a,b)=>a.f<b.f?-1:1),last=S[S.length-1],first=S[0];
   const lost=last?+(first.kg-last.kg).toFixed(1):0,left=st.meta&&last?+(last.kg-st.meta).toFixed(1):null;
@@ -102,7 +103,7 @@ function renderPeso(id='peso',input=true){const el=document.getElementById(id);i
   el.innerHTML=`<div class="wcard"><div class="whead"><h3>⚖️ ${input?'Tu peso':'Tu evolución'}</h3>${due&&input?'<span class="pill">Toca pesarte</span>':''}</div>
   ${last?`<div class="wnums"><div><b>${fmt(last.kg)}</b><span>kg ahora</span></div><div><b>${lost>0?'−'+fmt(lost):lost<0?'+'+fmt(-lost):'0'}</b><span>kg perdidos</span></div>${left!==null?`<div><b>${left>0?fmt(left):'🎯'}</b><span>${left>0?'kg para tu meta':'¡meta lograda!'}</span></div>`:''}</div>`:'<p>Apunta tu peso una vez por semana, siempre a la misma hora, y mira cómo baja.</p>'}
   ${svg}${input?`<div class="wadd"><input type="number" id="f-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn" onclick="addPeso()">Guardar</button></div><p id="wmsg" class="wmsg"></p>`:'<button class="link" style="margin:0;padding:4px" onclick="openSettings()">Apuntar peso o personalizar ›</button>'}</div>`}
-function openSettings(){const s=(id,v)=>document.getElementById(id).value=v??'';s('f-start',st.start);s('f-peso',st.peso0);s('f-meta',st.meta);document.getElementById('go').textContent='Guardar y volver al plan →';document.querySelector('label[for=f-peso]').textContent='Peso inicial (kg)';renderPeso();go('s2')}
+function openSettings(){const s=(id,v)=>document.getElementById(id).value=v??'';s('f-start',st.start);s('f-peso',st.peso0);s('f-meta',st.meta);document.getElementById('go').textContent='Guardar y volver al plan →';document.querySelector('label[for=f-peso]').textContent='Peso inicial (kg)';upd();renderPeso();go('s2')}
 function addPeso(){const v=+document.getElementById('f-kg').value;
   if(!v||v<30||v>300){document.getElementById('wmsg').textContent='Escribe un peso entre 30 y 300 kg.';return}
   st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();renderPeso();document.getElementById('wmsg').textContent='Guardado ✔'}
@@ -115,6 +116,10 @@ function saveModal(){const v=+document.getElementById('m-kg').value;if(!v||v<30|
 function closeModal(later){if(later){st.wdismiss=hoy();save()}document.getElementById('modal').hidden=true}
 function wpill(){const S=[...(st.peso0?[{f:st.start,kg:st.peso0}]:[]),...(st.pesos||[])].sort((a,b)=>a.f<b.f?-1:1);if(!S.length)return "";
   const l=S[S.length-1].kg,d=+(S[0].kg-l).toFixed(1);return `<button class="wpill" onclick="openSettings()" aria-label="Ver peso">⚖️ ${fmt(l)} kg${d>0?" · −"+fmt(d):""}</button>`}
-
+function qd(n){const x=new Date();if(n==='lun')x.setDate(x.getDate()+((8-x.getDay())%7||7));else x.setDate(x.getDate()+n);document.getElementById('f-start').value=lday(x);upd()}
+function upd(){const s=document.getElementById('f-start').value,p=+document.getElementById('f-peso').value,m=+document.getElementById('f-meta').value;
+  if(s){const x=new Date(s+'T12:00');x.setDate(x.getDate()+29);document.getElementById('f-end').innerHTML='🏁 Terminas el <b>'+x.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+'</b>'}
+  document.getElementById('f-diff').innerHTML=p&&m&&p>m?'🎯 Objetivo: perder <b>'+fmt(+(p-m).toFixed(1))+' kg</b>. ¡A por ello!':''}
+upd();
 // Arranque: al final, cuando todo está definido
 if(st.started)plan();
