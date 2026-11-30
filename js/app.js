@@ -38,6 +38,15 @@ let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').for
 if(st.inj)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-function openGift(){const b=document.getElementById('box');if(b.dataset.o)return;b.dataset.o=1;b.classList.add('shake');
+function openGift(){const b=document.getElementById('box');if(b.dataset.o)return;b.dataset.o=1;surprise();b.classList.add('shake');
   setTimeout(()=>{b.classList.add('open');confetti();setTimeout(()=>{document.getElementById('closed').hidden=true;const o=document.getElementById('opened');o.hidden=false;o.classList.add('pop')},700)},500)}
 function confetti(){const c=document.getElementById('confetti');for(let k=0;k<90;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'%';i.style.background=k%3?'#f97316':'#fff';i.style.animationDuration=(1.8+Math.random()*1.6)+'s';i.style.animationDelay=Math.random()*.4+'s';c.appendChild(i)}setTimeout(()=>{c.innerHTML=''},4500)}
+// Música sorpresa generada con Web Audio (sin archivos): redoble + fanfarria
+function surprise(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime,out=A.createGain();out.gain.value=.35;out.connect(A.destination);
+  const tone=(f,s,d,type='triangle',v=.5)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(v,t+s+.02);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(g).connect(out);o.start(t+s);o.stop(t+s+d+.05)};
+  const buf=A.createBuffer(1,A.sampleRate*.05,A.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+  for(let k=0;k<12;k++){const n=A.createBufferSource(),g=A.createGain();n.buffer=buf;g.gain.value=.15+k*.04;n.connect(g).connect(out);n.start(t+k*.045)}
+  [[523,.6],[659,.68],[784,.76],[1047,.84]].forEach(([f,s])=>tone(f,s,.25,'square',.18));
+  [523,659,784,1047].forEach(f=>tone(f,1.0,1.2,'triangle',.3));
+  [1568,2093,2637,3136].forEach((f,k)=>tone(f,1.1+k*.08,.3,'sine',.12));
+}catch(e){}}
