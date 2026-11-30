@@ -15,12 +15,14 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
     <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
     :`<div class="today">${wp}<span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
-  document.getElementById("pstats").innerHTML=`<div><b>${n}</b><span>días hechos</span></div><div><b>${Math.ceil((next||30)/7)}<small>/5</small></b><span>semana</span></div><div><b>${Math.round(n/30*100)}%</b><span>completado</span></div>`;
-  let h="";for(let w=1;w<=5;w++){h+=`<h3 class="wk">Semana ${w}</h3><div class="cal">`;
-    for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
-      h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${nm(d)}${done[d]?", hecho":""}"><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
+  let rk=0;for(let k=(next||31)-1;k>=1&&done[k];k--)rk++;const wk=Math.ceil((next||30)/7),dt=d=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+d-1);return x},td=hoy();
+  document.getElementById("pstats").innerHTML=`<div class="mprog"><div class="mbar"><div style="width:${n/30*100}%"></div></div><div class="mrow"><span><b>${n}</b>/30 días</span><span>🔥 Racha <b>${rk}</b></span><span>Semana <b>${wk}</b>/5</span></div></div>`;
+  let h="";for(let w=1;w<=5;w++){const D0=(w-1)*7+1,D1=Math.min(w*7,30),T=[];for(let d=D0;d<=D1;d++)if(dayEx(d).length)T.push(d);const hd=T.filter(d=>done[d]).length;
+    h+=`<div class="wkh${w===wk?" cur":""}"><h3 class="wk">Semana ${w}</h3><span>${hd}/${T.length} sesiones</span></div><div class="cal">`;
+    for(let d=D0;d<=D1;d++){const r=!dayEx(d).length,x=dt(d),now=lday(x)===td;
+      h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}${now?" now":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})}, ${nm(d)}${done[d]?", hecho":""}"><small>${"DLMXJVS"[x.getDay()]} ${x.getDate()}</small><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
     h+="</div>"}
-  document.getElementById("days").innerHTML=h;go("s4");if(pesoDue()&&st.wdismiss!==hoy())showWeighModal();
+  h+=`<p class="legend">🦵 Pierna · 💪 Torso · 🚴 Cardio · 🍑 Glúteo · 😴 Descanso</p>`;  document.getElementById("days").innerHTML=h;go("s4");if(pesoDue()&&st.wdismiss!==hoy())showWeighModal();
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];

@@ -197,3 +197,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #s2 .note{background:none;color:var(--mut);font-size:.8rem;text-align:center;padding:0;margin:0}
 #s2 .nav{margin-top:4px}#s2 .nav .btn{margin:0}
 #s2 .hero{padding-top:0}.hero-mark{width:96px;height:96px}
+/* Plan v2 */
+.mprog{display:flex;flex-direction:column;gap:8px}
+.mrow{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut)}.mrow b{color:var(--txt)}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}.wkh span{font-size:.75rem;color:var(--mut)}
+.wkh .wk{margin:0}.wkh.cur .wk{color:var(--acc)}
+.cal{margin-top:8px}
+.chip small{font-size:.6rem;color:var(--mut);text-transform:uppercase;line-height:1}.chip.ok small{color:#431407}
+.chip.now{position:relative}.chip.now::after{content:"hoy";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:#fff;color:#000;font-size:.55rem;font-weight:900;border-radius:99px;padding:0 5px;line-height:1.4}
+.legend{font-size:.75rem;text-align:center;margin-top:12px}
