@@ -47,7 +47,6 @@ function show(){stopRest();const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=d
     ${NOKG.includes(e.id)?'':`<div class="kgrow"><label for="kg">Peso que usas <small>${st.kg?.[e.id]?'Se guarda para la próxima vez':'Apúntalo para recordarlo'}</small></label><div class="kgctl"><button onclick="kgStep('${e.id}',-2.5)" aria-label="Menos peso">−</button><input id="kg" type="number" inputmode="decimal" step="0.5" min="0" value="${st.kg?.[e.id]??''}" placeholder="kg" onchange="kgSet('${e.id}',this.value)"><span>kg</span><button onclick="kgStep('${e.id}',2.5)" aria-label="Más peso">+</button></div></div>`}
     ${n>1?`<p class="lbl">Toca cada serie al terminarla y empieza el descanso:</p><div class="sets">${[...Array(n)].map((_,k)=>`<button class="set" onclick="doSet(this,${rest})" aria-label="Serie ${k+1}">${k+1}</button>`).join('')}</div>`:''}
     <div class="tip">💡 ${i===0?'Calienta 5-10 min en bici antes de empezar. ':''}${e.t}</div>
-    ${i<L.length-1?`<div class="nextc"><small>Siguiente</small><b>${L[i+1].n}</b></div>`:''}
     <div class="nav">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
     ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>
     <div id="rest" hidden><i id="rbar"></i><span>Descanso</span><b id="rt"></b><button onclick="stopRest()">Saltar</button></div>`}
