@@ -5,7 +5,7 @@ if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.sta
 history.replaceState({id:'s1'},'');addEventListener('popstate',e=>go(e.state?.id||'s1',false));
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-function start(){const v=id=>document.getElementById(id).value;if(!st.started)st={started:1,done:{},start:v("f-start")||new Date().toISOString().slice(0,10),peso0:+v("f-peso")||null,meta:+v("f-meta")||null};save();plan()}
+function start(){const v=id=>document.getElementById(id).value;if(st.started){st.start=v("f-start")||st.start;st.peso0=+v("f-peso")||null;st.meta=+v("f-meta")||null;save();return plan()}st={started:1,done:{},start:v("f-start")||new Date().toISOString().slice(0,10),peso0:+v("f-peso")||null,meta:+v("f-meta")||null};save();plan()}
 function plan(){try{wl?.release()}catch(e){}wl=null;
   const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})},fut=st.start>new Date().toISOString().slice(0,10);
   const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
@@ -19,7 +19,7 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
       h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${nm(d)}${done[d]?", hecho":""}"><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
     h+="</div>"}
-  document.getElementById("days").innerHTML=h;renderPeso();go("s4");
+  document.getElementById("days").innerHTML=h;go("s4");
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
@@ -77,7 +77,7 @@ function restartAsk(b){if(b.dataset.ok){st.done={};st.start=new Date().toISOStri
   b.dataset.ok=1;b.textContent="¿Seguro? Se borra el progreso de este mes. Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Reiniciar el mes"},4000)}
 // Peso semanal
 const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1}),hoy=()=>new Date().toISOString().slice(0,10);
-function renderPeso(){const el=document.getElementById('peso');if(!el)return;
+function renderPeso(){const el=document.getElementById('peso');if(!el)return;if(!st.started){el.innerHTML='';return}
   const S=[...(st.peso0?[{f:st.start,kg:st.peso0}]:[]),...(st.pesos||[])].sort((a,b)=>a.f<b.f?-1:1),last=S[S.length-1],first=S[0];
   const lost=last?+(first.kg-last.kg).toFixed(1):0,left=st.meta&&last?+(last.kg-st.meta).toFixed(1):null;
   const due=!last||(new Date(hoy())-new Date(last.f))/864e5>=7;let svg='';
@@ -86,6 +86,7 @@ function renderPeso(){const el=document.getElementById('peso');if(!el)return;
   el.innerHTML=`<div class="wcard"><div class="whead"><h3>⚖️ Tu peso</h3>${due?'<span class="pill">Toca pesarte</span>':''}</div>
   ${last?`<div class="wnums"><div><b>${fmt(last.kg)}</b><span>kg ahora</span></div><div><b>${lost>0?'−'+fmt(lost):lost<0?'+'+fmt(-lost):'0'}</b><span>kg perdidos</span></div>${left!==null?`<div><b>${left>0?fmt(left):'🎯'}</b><span>${left>0?'kg para tu meta':'¡meta lograda!'}</span></div>`:''}</div>`:'<p>Apunta tu peso una vez por semana, siempre a la misma hora, y mira cómo baja.</p>'}
   ${svg}<div class="wadd"><input type="number" id="f-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn" onclick="addPeso()">Guardar</button></div><p id="wmsg" class="wmsg"></p></div>`}
+function openSettings(){const s=(id,v)=>document.getElementById(id).value=v??'';s('f-start',st.start);s('f-peso',st.peso0);s('f-meta',st.meta);document.getElementById('go').textContent='Guardar y volver al plan →';document.querySelector('label[for=f-peso]').textContent='Peso inicial (kg)';renderPeso();go('s2')}
 function addPeso(){const v=+document.getElementById('f-kg').value;
   if(!v||v<30||v>300){document.getElementById('wmsg').textContent='Escribe un peso entre 30 y 300 kg.';return}
   st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();renderPeso();document.getElementById('wmsg').textContent='Guardado ✔'}
