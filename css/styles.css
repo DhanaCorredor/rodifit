@@ -123,3 +123,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .form input:focus{border-color:var(--acc);outline:none}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #s2>.form{animation:none}
+/* Peso */
+.wcard{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.whead{display:flex;justify-content:space-between;align-items:center}.whead h3{font-size:1.05rem}
+.pill{background:var(--acc);color:#000;font-weight:800;font-size:.75rem;border-radius:99px;padding:4px 10px}
+.wnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;text-align:center}
+.wnums b{display:block;font-size:1.5rem;color:var(--acc);font-weight:900;font-variant-numeric:tabular-nums}.wnums span{font-size:.75rem;color:var(--mut)}
+.wchart{width:100%;height:auto;display:block}
+.wadd{display:flex;gap:8px}.wadd input{flex:1;min-width:0;background:#000;color:var(--txt);border:2px solid #333;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.wadd input:focus{border-color:var(--acc);outline:none}.wadd .btn{width:auto;margin:0;padding:0 18px;min-height:48px}
+.wmsg{font-size:.85rem;min-height:1em;margin-top:-6px}

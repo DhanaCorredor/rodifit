@@ -20,7 +20,7 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     for(let d=(w-1)*7+1;d<=Math.min(w*7,30);d++){const r=!dayEx(d).length;
       h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${nm(d)}${done[d]?", hecho":""}"><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
     h+="</div>"}
-  document.getElementById("days").innerHTML=h;go("s4");
+  document.getElementById("days").innerHTML=h;renderPeso();go("s4");
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
@@ -76,3 +76,17 @@ function replayGift(){const b=document.getElementById('box');delete b.dataset.o;
 function newMonth(){st.months=(st.months||0)+1;st.done={};st.start=new Date().toISOString().slice(0,10);save();plan()}
 function restartAsk(b){if(b.dataset.ok){st.done={};st.start=new Date().toISOString().slice(0,10);save();b.dataset.ok="";b.textContent="Reiniciar el mes";plan();return}
   b.dataset.ok=1;b.textContent="¿Seguro? Se borra el progreso de este mes. Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Reiniciar el mes"},4000)}
+// Peso semanal
+const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1}),hoy=()=>new Date().toISOString().slice(0,10);
+function renderPeso(){const el=document.getElementById('peso');if(!el)return;
+  const S=[...(st.peso0?[{f:st.start,kg:st.peso0}]:[]),...(st.pesos||[])].sort((a,b)=>a.f<b.f?-1:1),last=S[S.length-1],first=S[0];
+  const lost=last?+(first.kg-last.kg).toFixed(1):0,left=st.meta&&last?+(last.kg-st.meta).toFixed(1):null;
+  const due=!last||(new Date(hoy())-new Date(last.f))/864e5>=7;let svg='';
+  if(S.length>1){const ks=S.map(p=>p.kg),mx=Math.max(...ks),mn=Math.min(...ks),r=mx-mn||1,P=S.map((p,k)=>[12+k*276/(S.length-1),12+(mx-p.kg)/r*56]);
+    svg=`<svg class="wchart" viewBox="0 0 300 92" role="img" aria-label="Evolución del peso"><polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${P.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${k===P.length-1?5:3}" fill="${k===P.length-1?'#fff':'#f97316'}"/>`).join('')}<text x="12" y="88" fill="#a3a3a3" font-size="11">${fmt(first.kg)} kg</text><text x="288" y="88" fill="#fafafa" font-size="11" text-anchor="end">${fmt(last.kg)} kg</text></svg>`}
+  el.innerHTML=`<div class="wcard"><div class="whead"><h3>⚖️ Tu peso</h3>${due?'<span class="pill">Toca pesarte</span>':''}</div>
+  ${last?`<div class="wnums"><div><b>${fmt(last.kg)}</b><span>kg ahora</span></div><div><b>${lost>0?'−'+fmt(lost):lost<0?'+'+fmt(-lost):'0'}</b><span>kg perdidos</span></div>${left!==null?`<div><b>${left>0?fmt(left):'🎯'}</b><span>${left>0?'kg para tu meta':'¡meta lograda!'}</span></div>`:''}</div>`:'<p>Apunta tu peso una vez por semana, siempre a la misma hora, y mira cómo baja.</p>'}
+  ${svg}<div class="wadd"><input type="number" id="f-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn" onclick="addPeso()">Guardar</button></div><p id="wmsg" class="wmsg"></p></div>`}
+function addPeso(){const v=+document.getElementById('f-kg').value.replace?.(',','.')||+document.getElementById('f-kg').value;
+  if(!v||v<30||v>300){document.getElementById('wmsg').textContent='Escribe un peso entre 30 y 300 kg.';return}
+  st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();renderPeso();document.getElementById('wmsg').textContent='Guardado ✔'}
