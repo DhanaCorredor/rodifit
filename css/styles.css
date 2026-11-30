@@ -207,3 +207,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chip.now{position:relative}.chip.now::after{content:"hoy";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:#fff;color:#000;font-size:.55rem;font-weight:900;border-radius:99px;padding:0 5px;line-height:1.4}
 .legend{font-size:.75rem;text-align:center;margin-top:12px}
 .claim{white-space:nowrap;font-size:clamp(.95rem,4.5vw,1.2rem)}
+/* Sesión v2 */
+#s5 .fig{max-width:100%;border-radius:16px}
+.kgrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;margin-top:10px}
+.kgrow label{font-size:.9rem;color:var(--txt);font-weight:700}.kgrow small{display:block;color:var(--mut);font-size:.72rem;font-weight:400}
+.kgctl{display:flex;align-items:center;gap:6px}.kgctl span{color:var(--mut);font-size:.85rem}
+.kgctl button{width:40px;height:40px;border-radius:50%;border:0;background:#333;color:var(--txt);font-size:1.3rem;font-weight:800;cursor:pointer}
+.kgctl input{width:64px;text-align:center;background:#000;color:var(--txt);border:2px solid #333;border-radius:10px;padding:8px 4px;font:inherit;font-size:16px;font-weight:800}
+.kgctl input:focus{border-color:var(--acc);outline:none}
+#s5 .nextc{margin-top:12px}
+#rest{overflow:hidden}#rbar{position:absolute;left:0;top:0;height:4px;background:#000;opacity:.35;transition:width 1s linear}
+.btn.ready{animation:pulse 1.6s infinite}

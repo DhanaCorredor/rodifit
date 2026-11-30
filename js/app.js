@@ -22,7 +22,7 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
     for(let d=D0;d<=D1;d++){const r=!dayEx(d).length,x=dt(d),now=lday(x)===td;
       h+=`<button class="chip${done[d]?" ok":""}${d===next?" next":""}${r?" rest":""}${now?" now":""}" onclick="openDay(${d})" aria-label="Día ${d}, ${x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})}, ${nm(d)}${done[d]?", hecho":""}"><small>${"DLMXJVS"[x.getDay()]} ${x.getDate()}</small><b>${d}</b><span>${done[d]?"✓":em(d)}</span></button>`}
     h+="</div>"}
-  h+=`<p class="legend">🦵 Pierna · 💪 Torso · 🚴 Cardio · 🍑 Glúteo · 😴 Descanso</p>`;  document.getElementById("days").innerHTML=h;go("s4");if(pesoDue()&&st.wdismiss!==hoy())showWeighModal();
+  document.getElementById("days").innerHTML=h;go("s4");if(pesoDue()&&st.wdismiss!==hoy())showWeighModal();
 }
 function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=w===1?2:w<4?3:4;
   return DAYS[type].e.map(id=>{const e=EX[id];
@@ -44,17 +44,19 @@ function show(){stopRest();const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=d
     <img class="fig" data-p="${PH[e.id]}" src="${IMG}${PH[e.id]}/0.jpg" alt="Persona haciendo ${e.n}">
     <div class="dose">${x.length>1?`<div><b>${n}</b><span>series</span></div><div><b>${x[1]}</b><span>${/s$/.test(x[1])?'por serie':'repeticiones'}</span></div>`:`<div style="grid-column:span 2"><b>${e.dose}</b><span>a ritmo cómodo</span></div>`}</div>
     <div class="machine">🏋️ <b>Máquina:</b> ${e.m}</div>
+    ${NOKG.includes(e.id)?'':`<div class="kgrow"><label for="kg">Peso que usas <small>${st.kg?.[e.id]?'Se guarda para la próxima vez':'Apúntalo para recordarlo'}</small></label><div class="kgctl"><button onclick="kgStep('${e.id}',-2.5)" aria-label="Menos peso">−</button><input id="kg" type="number" inputmode="decimal" step="0.5" min="0" value="${st.kg?.[e.id]??''}" placeholder="kg" onchange="kgSet('${e.id}',this.value)"><span>kg</span><button onclick="kgStep('${e.id}',2.5)" aria-label="Más peso">+</button></div></div>`}
     ${n>1?`<p class="lbl">Toca cada serie al terminarla y empieza el descanso:</p><div class="sets">${[...Array(n)].map((_,k)=>`<button class="set" onclick="doSet(this,${rest})" aria-label="Serie ${k+1}">${k+1}</button>`).join('')}</div>`:''}
     <div class="tip">💡 ${i===0?'Calienta 5-10 min en bici antes de empezar. ':''}${e.t}</div>
+    ${i<L.length-1?`<div class="nextc"><small>Siguiente</small><b>${L[i+1].n}</b></div>`:''}
     <div class="nav">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
     ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>
-    <div id="rest" hidden><span>Descanso</span><b id="rt"></b><button onclick="stopRest()">Saltar</button></div>`}
+    <div id="rest" hidden><i id="rbar"></i><span>Descanso</span><b id="rt"></b><button onclick="stopRest()">Saltar</button></div>`}
   el.innerHTML=h;scrollTo(0,0);pre(L,i)}
 let rti=null;
 function stopRest(){clearInterval(rti);rti=null;const r=document.getElementById('rest');if(r)r.hidden=true}
 function doSet(b,s){b.classList.toggle('ok');if(!b.classList.contains('ok'))return;
-  if([...document.querySelectorAll('.set')].every(x=>x.classList.contains('ok'))){stopRest();return}
-  stopRest();let t=s;const r=document.getElementById('rest'),o=document.getElementById('rt'),f=()=>{o.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};f();r.hidden=false;
+  if([...document.querySelectorAll('.set')].every(x=>x.classList.contains('ok'))){stopRest();document.querySelector('#ses .nav .btn:last-child')?.classList.add('ready');return}
+  stopRest();let t=s;const r=document.getElementById('rest'),o=document.getElementById('rt'),f=()=>{o.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');document.getElementById('rbar').style.width=(t/s*100)+'%'};f();r.hidden=false;
   rti=setInterval(()=>{t--;f();if(t<=0){stopRest();try{navigator.vibrate?.([200,100,200])}catch(e){}beep()}},1000)}
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.6);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.6)}catch(e){}}
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
@@ -123,5 +125,8 @@ function upd(){const s=document.getElementById('f-start').value,p=+document.getE
   if(s){const x=new Date(s+'T12:00');x.setDate(x.getDate()+29);document.getElementById('f-end').innerHTML='🏁 Terminas el <b>'+x.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+'</b>'}
   document.getElementById('f-diff').innerHTML=p&&m&&p>m?'🎯 Objetivo: perder <b>'+fmt(+(p-m).toFixed(1))+' kg</b>. ¡A por ello!':''}
 upd();
+const NOKG=['puente','plancha','bici','cuerdas','circulos'];
+function kgSet(id,v){st.kg=st.kg||{};v=+v;if(v>0)st.kg[id]=v;else delete st.kg[id];save()}
+function kgStep(id,d){const i=document.getElementById('kg'),v=Math.max(0,(+i.value||0)+d);i.value=v;kgSet(id,v)}
 // Arranque: al final, cuando todo está definido
 if(st.started)plan();
