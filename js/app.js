@@ -50,3 +50,5 @@ function surprise(){try{const A=new (window.AudioContext||window.webkitAudioCont
   [523,659,784,1047].forEach(f=>tone(f,1.0,1.2,'triangle',.3));
   [1568,2093,2637,3136].forEach((f,k)=>tone(f,1.1+k*.08,.3,'sine',.12));
 }catch(e){}}
+function replayGift(){const b=document.getElementById('box');delete b.dataset.o;b.classList.remove('shake','open');
+  document.getElementById('closed').hidden=false;const o=document.getElementById('opened');o.hidden=true;o.classList.remove('pop');go('s1')}
