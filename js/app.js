@@ -38,3 +38,6 @@ let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').for
 if(st.inj)plan();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function openGift(){const b=document.getElementById('box');if(b.dataset.o)return;b.dataset.o=1;b.classList.add('shake');
+  setTimeout(()=>{b.classList.add('open');confetti();setTimeout(()=>{document.getElementById('closed').hidden=true;const o=document.getElementById('opened');o.hidden=false;o.classList.add('pop')},700)},500)}
+function confetti(){const c=document.getElementById('confetti');for(let k=0;k<90;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'%';i.style.background=k%3?'#f97316':'#fff';i.style.animationDuration=(1.8+Math.random()*1.6)+'s';i.style.animationDelay=Math.random()*.4+'s';c.appendChild(i)}setTimeout(()=>{c.innerHTML=''},4500)}

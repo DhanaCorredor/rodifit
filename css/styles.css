@@ -33,3 +33,21 @@ body{-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscrol
 .nav{display:flex;gap:10px;position:sticky;bottom:0;padding:16px 0 env(safe-area-inset-bottom);background:linear-gradient(transparent,var(--bg) 35%)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .logo{display:flex;align-items:center;gap:.25em}.mark{height:1.15em;width:auto}
+/* Regalo */
+[hidden]{display:none!important}
+.gstage{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.box{background:none;border:0;cursor:pointer;animation:wiggle 2.4s ease-in-out infinite}
+.box.shake{animation:shake .5s}
+.box .lid{transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform-box:view-box;transform-origin:170px 86px}
+.box.open .lid{transform:translate(30px,-70px) rotate(28deg)}
+.pop{animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.wave{transform-box:view-box;transform-origin:70px 110px;animation:wave 1.2s ease-in-out infinite}
+.from{color:var(--acc);font-weight:700;font-size:1.1rem}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes wiggle{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-6deg)}86%{transform:rotate(6deg)}90%{transform:rotate(-4deg)}94%{transform:rotate(3deg)}}
+@keyframes shake{20%,60%{transform:translateX(-8px) rotate(-4deg)}40%,80%{transform:translateX(8px) rotate(4deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}}
+@keyframes wave{50%{transform:rotate(-22deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.box,.wave,.pop,#confetti i{animation:none!important}.box .lid{transition:none}#confetti{display:none}}

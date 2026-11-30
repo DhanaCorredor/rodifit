@@ -20,19 +20,26 @@
 
 <!-- 1. Regalo -->
 <section class="screen center on" id="s1">
-  <div>
-    <div class="gift">🎁</div>
-    <h1>Quiero regalarte tu plan de entrenamiento</h1>
-    <p style="margin-top:12px">30 días en el gimnasio, cuidando tus rodillas.</p>
+  <div class="logo" style="font-size:1.2rem;margin-top:0;justify-content:center"><img class="mark" src="assets/logo.svg" alt=""><span>Rodi<i>Fit</i></span></div>
+  <div id="closed" class="gstage">
+    <h1>Esdras, tienes un regalo 🎁</h1>
+    <button id="box" class="box" aria-label="Abrir el regalo" onclick="openGift()">
+      <svg viewBox="0 0 200 200" width="230">
+        <rect x="40" y="86" width="120" height="96" rx="6" fill="#ea580c"/><rect x="92" y="86" width="16" height="96" fill="#fff"/>
+        <g class="lid"><rect x="30" y="52" width="140" height="34" rx="6" fill="#f97316"/><rect x="92" y="52" width="16" height="34" fill="#fff"/>
+          <path d="M100 52C78 18 52 30 68 50ZM100 52C122 18 148 30 132 50Z" fill="#fff"/><circle cx="100" cy="50" r="7" fill="#fff"/></g>
+      </svg>
+    </button>
+    <p>Toca la caja para abrirlo</p>
   </div>
-  <div>
-    <svg viewBox="0 0 200 200" width="190" style="display:block;margin:0 auto" aria-label="Un viejito con bastón saludando">
+  <div id="opened" class="gstage" hidden>
+    <svg viewBox="0 0 200 200" width="190" style="display:block;margin:0 auto" aria-label="Esdras de viejito saludando">
       <ellipse cx="100" cy="192" rx="60" ry="6" fill="#000" opacity=".3"/>
       <rect x="80" y="140" width="14" height="48" rx="6" fill="#475569"/><rect x="106" y="140" width="14" height="48" rx="6" fill="#475569"/>
       <ellipse cx="86" cy="188" rx="12" ry="5" fill="#78350f"/><ellipse cx="114" cy="188" rx="12" ry="5" fill="#78350f"/>
       <path d="M70 150 Q68 95 100 92 Q132 95 130 150 Z" fill="#a16207"/>
-      <path d="M70 110 Q50 120 46 95" stroke="#6b4226" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <circle cx="45" cy="90" r="7" fill="#6b4226"/>
+      <g class="wave"><path d="M70 110 Q50 120 46 95" stroke="#6b4226" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <circle cx="45" cy="90" r="7" fill="#6b4226"/></g>
       <path d="M130 112 L150 130" stroke="#a16207" stroke-width="10" stroke-linecap="round"/>
       <path d="M152 128 L156 188 M152 128 Q150 118 160 118" stroke="#713f12" stroke-width="5" fill="none" stroke-linecap="round"/>
       <circle cx="100" cy="66" r="28" fill="#6b4226"/>
@@ -43,14 +50,18 @@
       <circle cx="90" cy="62" r="2" fill="#fff"/><circle cx="110" cy="62" r="2" fill="#fff"/>
       <path d="M92 80 Q100 86 108 80" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
     </svg>
-    <h2 style="text-align:center;margin:8px 0 0">Para ti, Esdras 💪</h2>
-    <button class="btn" onclick="go('s2')">Abrir mi regalo</button>
+    <h1>¡Vamos a adelgazar juntos! 💪</h1>
+    <p>30 días de gimnasio, tú y yo, cuidando tus rodillas. Sin saltos, sin excusas.</p>
+    <p class="from">— De: Dhana</p>
+    <button class="btn" onclick="go('s2')">Ver mi plan →</button>
   </div>
+  <div></div>
+  <div id="confetti" aria-hidden="true"></div>
 </section>
 
 <!-- 2. Inicio -->
 <section class="screen" id="s2">
-  <div class="logo"><img class="mark" src="assets/logo.svg" alt="">Rodi<i>Fit</i></div>
+  <div class="logo"><img class="mark" src="assets/logo.svg" alt=""><span>Rodi<i>Fit</i></span></div>
   <p style="font-size:1.1rem;margin:8px 0 24px">Entrena fuerte. Rodillas a salvo.</p>
   <div><span class="tag">0 impacto en la rodilla</span><span class="tag">Máquinas de Basic-Fit</span><span class="tag">Plan de 30 días</span></div>
   <p style="margin-top:24px">Te digo qué máquina usar, cómo ajustarla y cuántas series hacer. Nada de saltos, carreras ni sentadillas profundas.</p>
@@ -67,7 +78,7 @@
 
 <!-- 4. Plan -->
 <section class="screen" id="s4">
-  <div class="logo" style="font-size:1.6rem;margin-top:0"><img class="mark" src="assets/logo.svg" alt="">Rodi<i>Fit</i></div>
+  <div class="logo" style="font-size:1.6rem;margin-top:0"><img class="mark" src="assets/logo.svg" alt=""><span>Rodi<i>Fit</i></span></div>
   <h2 style="margin:8px 0 4px">Tu plan de 30 días</h2>
   <p id="pl"></p>
   <div class="bar"><div id="bar"></div></div>
