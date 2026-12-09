@@ -3,7 +3,9 @@ function lday(x=new Date()){return new Date(x-x.getTimezoneOffset()*60000).toISO
 let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
 if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.started&&!st.start)st.start=lday();
-history.replaceState({id:'s1'},'');addEventListener('popstate',e=>go(e.state?.id||'s1',false));
+const home=()=>st.started?'s4':'s2';history.replaceState({id:home()},'');addEventListener('popstate',e=>{const id=e.state?.id||home();if(id==='s4'&&st.started)plan();else go(id,false)});
+// Pide al navegador que no borre los datos guardados (progreso, peso, kg)
+try{navigator.storage?.persist?.()}catch(e){}
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
 function go(id,push){if(push!==false&&history.state?.id!==id)history.pushState({id},'');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 function start(){const v=id=>document.getElementById(id).value;if(st.started){st.start=v("f-start")||st.start;st.peso0=+v("f-peso")||null;st.meta=+v("f-meta")||null;save();return plan()}st={started:1,done:{},start:v("f-start")||lday(),peso0:+v("f-peso")||null,meta:+v("f-meta")||null};save();plan()}
@@ -13,7 +15,7 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
   const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
   const wp=wpill();document.getElementById("today").innerHTML=next?`<div class="today">${wp}<span class="eyebrow">${fut?"Empiezas el "+fd(0):"Mes "+((st.months||0)+1)+" · Hoy toca"}</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · unos 45-60 min":"Día de descanso. ¡También cuenta!"}</p>
-    <button class="btn" onclick="openDay(${next})">${dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
+    <button class="btn" onclick="openDay(${next})">${st.cur?.d===next&&dayEx(next).length?"Continuar sesión · ejercicio "+(st.cur.i+1)+" →":dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
     :`<div class="today">${wp}<span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
   let rk=0;for(let k=(next||31)-1;k>=1&&done[k];k--)rk++;const wk=Math.ceil((next||30)/7),dt=d=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+d-1);return x},td=hoy();
   document.getElementById("pstats").innerHTML=`<div class="mprog"><div class="mbar"><div style="width:${n/30*100}%"></div></div><div class="mrow"><span><b>${n}</b>/30 días</span><span>🔥 Racha <b>${rk}</b></span><span>Semana <b>${wk}</b>/5</span></div></div>`;
@@ -28,7 +30,9 @@ function dayEx(d){const type=WEEK[(d-1)%7],w=Math.ceil(d/7)+(st.months||0),sets=
   return DAYS[type].e.map(id=>{const e=EX[id];
     return {id,...e,dose:!e.r?(type==='cardio'?Math.min(45,15+w*5):15)+' min':(e.r.includes('×')?e.r:sets+' × '+e.r)}})}
 let cur={d:1,i:0};
-function openDay(d){cur={d,i:0,t0:Date.now()};show();go("s5");lock()}
+// La sesión en curso se guarda en st.cur: si se cierra la app, se retoma donde iba
+function openDay(d){const L=dayEx(d);cur=st.cur?.d===d&&!st.done[d]&&L.length?st.cur:{d,i:0,t0:Date.now(),sets:{}};cur.i=Math.min(cur.i||0,Math.max(0,L.length-1));cur.sets=cur.sets||{};if(L.length){st.cur=cur;save()}show();go("s5");lock()}
+function step(k){cur.i+=k;save();show()}
 function show(){stopRest();const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=document.getElementById('ses');
   let h=`<div class="stop"><button class="icon" onclick="plan()" aria-label="Volver al plan">‹</button><div><small>Mes ${(st.months||0)+1} · Día ${d}</small><b>${D.n}</b></div></div>`;
   if(!L.length){const w=Math.ceil(d/7),T=[];for(let k=(w-1)*7+1;k<=Math.min(w*7,30);k++)if(dayEx(k).length)T.push(k);const hd=T.filter(k=>st.done[k]).length;
@@ -45,22 +49,22 @@ function show(){stopRest();const {d,i}=cur,L=dayEx(d),D=DAYS[WEEK[(d-1)%7]],el=d
     <div class="dose">${x.length>1?`<div><b>${n}</b><span>series</span></div><div><b>${x[1]}</b><span>${/s$/.test(x[1])?'por serie':'repeticiones'}</span></div>`:`<div style="grid-column:span 2"><b>${e.dose}</b><span>a ritmo cómodo</span></div>`}</div>
     <div class="machine">🏋️ <b>Máquina:</b> ${e.m}</div>
     ${NOKG.includes(e.id)?'':`<div class="kgrow"><label for="kg">Peso que usas <small>${st.kg?.[e.id]?'Se guarda para la próxima vez':'Apúntalo para recordarlo'}</small></label><div class="kgctl"><button onclick="kgStep('${e.id}',-2.5)" aria-label="Menos peso">−</button><input id="kg" type="number" inputmode="decimal" step="0.5" min="0" value="${st.kg?.[e.id]??''}" placeholder="kg" onchange="kgSet('${e.id}',this.value)"><span>kg</span><button onclick="kgStep('${e.id}',2.5)" aria-label="Más peso">+</button></div></div>`}
-    ${n>1?`<p class="lbl">Toca cada serie al terminarla y empieza el descanso:</p><div class="sets">${[...Array(n)].map((_,k)=>`<button class="set" onclick="doSet(this,${rest})" aria-label="Serie ${k+1}">${k+1}</button>`).join('')}</div>`:''}
+    ${n>1?`<p class="lbl">Toca cada serie al terminarla y empieza el descanso:</p><div class="sets">${[...Array(n)].map((_,k)=>`<button class="set${k<(cur.sets?.[e.id]||0)?' ok':''}" onclick="doSet(this,${rest},'${e.id}')" aria-label="Serie ${k+1}">${k+1}</button>`).join('')}</div>`:''}
     <div class="tip">💡 ${i===0?'Calienta 5-10 min en bici antes de empezar. ':''}${e.t}</div>
-    <div class="nav">${i?'<button class="btn sec" onclick="cur.i--;show()">‹ Anterior</button>':''}
-    ${i<L.length-1?'<button class="btn" onclick="cur.i++;show()">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>
+    <div class="nav">${i?'<button class="btn sec" onclick="step(-1)">‹ Anterior</button>':''}
+    ${i<L.length-1?'<button class="btn" onclick="step(1)">Siguiente ›</button>':'<button class="btn" onclick="finish()">Terminar sesión ✔</button>'}</div>
     <div id="rest" hidden><i id="rbar"></i><span>Descanso</span><b id="rt"></b><button onclick="stopRest()">Saltar</button></div>`}
   el.innerHTML=h;scrollTo(0,0);pre(L,i)}
 let rti=null;
 function stopRest(){clearInterval(rti);rti=null;const r=document.getElementById('rest');if(r)r.hidden=true}
-function doSet(b,s){b.classList.toggle('ok');if(!b.classList.contains('ok'))return;
+function doSet(b,s,id){b.classList.toggle('ok');if(cur.sets){cur.sets[id]=document.querySelectorAll('.set.ok').length;save()}if(!b.classList.contains('ok'))return;
   if([...document.querySelectorAll('.set')].every(x=>x.classList.contains('ok'))){stopRest();document.querySelector('#ses .nav .btn:last-child')?.classList.add('ready');return}
   stopRest();let t=s;const r=document.getElementById('rest'),o=document.getElementById('rt'),f=()=>{o.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');document.getElementById('rbar').style.width=(t/s*100)+'%'};f();r.hidden=false;
   rti=setInterval(()=>{t--;f();if(t<=0){stopRest();try{navigator.vibrate?.([200,100,200])}catch(e){}beep()}},1000)}
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.6);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.6)}catch(e){}}
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e)[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
-function finish(){stopRest();st.done[cur.d]=true;save();const L=dayEx(cur.d);if(!L.length)return plan();
-  const n=Object.values(st.done).filter(Boolean).length,series=L.reduce((s,e)=>s+(e.dose.includes('×')?parseInt(e.dose):1),0),min=Math.max(1,Math.round((Date.now()-(cur.t0||Date.now()))/60000));
+function finish(){stopRest();st.done[cur.d]=true;delete st.cur;save();const L=dayEx(cur.d);if(!L.length)return plan();
+  const n=Object.values(st.done).filter(Boolean).length,series=L.reduce((s,e)=>s+(e.dose.includes('×')?parseInt(e.dose):1),0),min=Math.min(180,Math.max(1,Math.round((Date.now()-(cur.t0||Date.now()))/60000)));
   const frase=FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length];
   confetti();
   const pc=Math.round(n/30*100),off=(603*(1-n/30)).toFixed(1);
@@ -71,7 +75,7 @@ function finish(){stopRest();st.done[cur.d]=true;save();const L=dayEx(cur.d);if(
     <h2 class="quote2" id="tw" aria-label="${frase.replace(/"/g,"&quot;")}"></h2>
     <div class="kpis"><div><b data-c="${L.length}">0</b><span>ejercicios</span></div><div><b data-c="${series}">0</b><span>series</span></div><div><b data-c="${min}">0</b><span>minutos</span></div><div><b data-c="${pc}" data-s="%">0</b><span>del mes</span></div></div>
     <button class="btn shine" onclick="plan()">Volver al plan</button></div>`;
-  const sv=document.querySelector(".esd");if(sv){const c=sv.cloneNode(true);c.querySelectorAll(".old,.cane,.head>defs,.head>circle[fill^='url']").forEach(x=>x.remove());c.classList.add("esd-win");c.removeAttribute("width");document.getElementById("winav").appendChild(c)}
+  const sv=document.getElementById("esd-tpl")?.content.querySelector(".esd");if(sv){const c=sv.cloneNode(true);c.querySelectorAll(".old,.cane,.head>defs,.head>circle[fill^='url']").forEach(x=>x.remove());c.classList.add("esd-win");c.removeAttribute("width");document.getElementById("winav").appendChild(c)}
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,tw=document.getElementById("tw");
   tw.textContent=frase;
   document.querySelectorAll(".kpis b").forEach(b=>{const to=+b.dataset.c,s=b.dataset.s||"";if(rm){b.textContent=to+s;return}const t0=performance.now();
@@ -81,23 +85,20 @@ let fr=0;setInterval(()=>{fr^=1;document.querySelectorAll('#s5 img[data-p]').for
 document.getElementById("f-start").value=lday();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.getElementById('s5').classList.contains('on'))lock()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-function openGift(){const b=document.getElementById('box');if(b.dataset.o)return;b.dataset.o=1;surprise();b.classList.add('shake');
-  setTimeout(()=>{b.classList.add('open');confetti();setTimeout(()=>{document.getElementById('closed').hidden=true;const o=document.getElementById('opened');o.hidden=false;o.classList.add('pop')},700)},500)}
 function confetti(){const c=document.getElementById('confetti');for(let k=0;k<90;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'%';i.style.background=k%3?'#f97316':'#fff';i.style.animationDuration=(1.8+Math.random()*1.6)+'s';i.style.animationDelay=Math.random()*.4+'s';c.appendChild(i)}setTimeout(()=>{c.innerHTML=''},4500)}
-// Música sorpresa generada con Web Audio (sin archivos): redoble + fanfarria
-function surprise(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime,out=A.createGain();out.gain.value=.35;out.connect(A.destination);
-  const tone=(f,s,d,type='triangle',v=.5)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(v,t+s+.02);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(g).connect(out);o.start(t+s);o.stop(t+s+d+.05)};
-  const buf=A.createBuffer(1,A.sampleRate*.05,A.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
-  for(let k=0;k<12;k++){const n=A.createBufferSource(),g=A.createGain();n.buffer=buf;g.gain.value=.15+k*.04;n.connect(g).connect(out);n.start(t+k*.045)}
-  [[523,.6],[659,.68],[784,.76],[1047,.84]].forEach(([f,s])=>tone(f,s,.25,'square',.18));
-  [523,659,784,1047].forEach(f=>tone(f,1.0,1.2,'triangle',.3));
-  [1568,2093,2637,3136].forEach((f,k)=>tone(f,1.1+k*.08,.3,'sine',.12));
-}catch(e){}}
-function replayGift(){const b=document.getElementById('box');delete b.dataset.o;b.classList.remove('shake','open');
-  document.getElementById('closed').hidden=false;const o=document.getElementById('opened');o.hidden=true;o.classList.remove('pop');go('s1')}
-function newMonth(){st.months=(st.months||0)+1;st.done={};st.start=lday();save();plan()}
-function restartAsk(b){if(b.dataset.ok){st.done={};st.start=lday();save();b.dataset.ok="";b.textContent="Reiniciar el mes";plan();return}
-  b.dataset.ok=1;b.textContent="¿Seguro? Se borra el progreso de este mes. Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Reiniciar el mes"},4000)}
+function newMonth(){st.months=(st.months||0)+1;st.done={};delete st.cur;st.start=lday();save();plan()}
+// Menú de configuración (rueda ⚙️)
+function openMenu(){const m=document.getElementById('modal');m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">⚙️</div><h2 id="mt">Configuración</h2>
+  <p>Tu progreso, tu peso y los kg de cada máquina se guardan solos en este móvil.</p>
+  <button class="btn" onclick="closeModal();openSettings()">✏️ Cambiar fecha o peso</button>
+  <button class="btn sec" onclick="confirmAsk(this,'¿Seguro? Se borran los días hechos de este mes. Toca otra vez',restartMonth)">🔁 Reiniciar el mes</button>
+  <button class="btn sec" onclick="confirmAsk(this,'¿Seguro? Se borra TODO: plan, pesos y kg. Toca otra vez',resetAll)">🗑️ Empezar desde cero</button>
+  <button class="link dim" onclick="closeModal()">Cerrar</button></div>`;m.hidden=false}
+function confirmAsk(b,msg,fn){if(b.dataset.ok)return fn();const t=b.textContent;b.dataset.ok=1;b.textContent=msg;setTimeout(()=>{b.dataset.ok='';b.textContent=t},4000)}
+function restartMonth(){st.done={};delete st.cur;st.start=lday();save();closeModal();plan()}
+function resetAll(){try{localStorage.removeItem('rodifit')}catch(e){}st={};closeModal();
+  ['f-peso','f-meta'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-start').value=lday();
+  document.getElementById('go').textContent='Empezar mi plan →';document.querySelector('label[for=f-peso]').textContent='Peso actual (kg)';upd();renderPeso();go('s2')}
 // Peso semanal
 const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1}),hoy=()=>lday();
 function renderPeso(id='peso',input=true){const el=document.getElementById(id);if(!el)return;if(!st.started){el.innerHTML='';return}
@@ -132,4 +133,4 @@ const NOKG=['puente','plancha','bici','cuerdas','circulos'];
 function kgSet(id,v){st.kg=st.kg||{};v=+v;if(v>0)st.kg[id]=v;else delete st.kg[id];save()}
 function kgStep(id,d){const i=document.getElementById('kg'),v=Math.max(0,(+i.value||0)+d);i.value=v;kgSet(id,v)}
 // Arranque: al final, cuando todo está definido
-if(st.started)plan();
+if(st.started){if(st.cur&&!st.done[st.cur.d]&&Date.now()-(st.cur.t0||0)<12*36e5)openDay(st.cur.d);else plan()}

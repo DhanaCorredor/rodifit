@@ -14,33 +14,12 @@
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <title>RodiFit</title>
-<link rel="stylesheet" href="css/styles.css?v=47">
+<link rel="stylesheet" href="css/styles.css?v=48">
 </head>
 <body>
 
-<!-- 1. Regalo -->
-<section class="screen center on" id="s1">
-  <div class="logo" style="font-size:1.2rem;margin-top:0;justify-content:center"><img class="mark" src="assets/logo.svg" alt=""><span>Rodi<i>Fit</i></span></div>
-  <div id="closed" class="gstage">
-    <div class="sparks" aria-hidden="true"><i style="left:8%;top:18%;animation-delay:0s"></i><i style="left:22%;top:70%;animation-delay:0.37s"></i><i style="left:85%;top:22%;animation-delay:0.74s"></i><i style="left:92%;top:60%;animation-delay:1.1099999999999999s"></i><i style="left:15%;top:45%;animation-delay:1.48s"></i><i style="left:70%;top:85%;animation-delay:1.85s"></i><i style="left:50%;top:12%;animation-delay:2.2199999999999998s"></i><i style="left:30%;top:90%;animation-delay:0.18999999999999995s"></i><i style="left:78%;top:40%;animation-delay:0.56s"></i><i style="left:5%;top:80%;animation-delay:0.9300000000000002s"></i><i style="left:60%;top:30%;animation-delay:1.3000000000000003s"></i><i style="left:40%;top:60%;animation-delay:1.6700000000000004s"></i></div>
-    <p class="eyebrow acc">Una sorpresa para ti</p>
-    <h1 class="gtitle">Esdras, tienes<br>un regalo</h1>
-    <button id="box" class="box" aria-label="Abrir el regalo" onclick="openGift()">
-      <svg viewBox="0 0 220 210" width="250">
-        <ellipse cx="100" cy="190" rx="70" ry="8" fill="#f97316" opacity=".25"/>
-        <rect x="40" y="86" width="120" height="96" rx="8" fill="#ea580c"/><rect x="40" y="86" width="120" height="14" fill="#000" opacity=".12"/><rect x="92" y="86" width="16" height="96" fill="#fff"/>
-        <g class="lid"><rect x="30" y="52" width="140" height="34" rx="8" fill="#f97316"/><rect x="92" y="52" width="16" height="34" fill="#fff"/>
-          <path d="M100 52C78 18 52 30 68 50ZM100 52C122 18 148 30 132 50Z" fill="#fff"/><circle cx="100" cy="50" r="7" fill="#fff"/>
-          <path d="M104 52Q140 70 160 104" stroke="#fff" stroke-width="1.5" fill="none"/>
-          <g transform="rotate(14 172 118)"><rect x="150" y="104" width="50" height="28" rx="5" fill="#fff"/><circle cx="157" cy="118" r="3" fill="#ea580c"/><text x="182" y="116" font-size="8" font-weight="700" text-anchor="middle" fill="#000">Para:</text><text x="182" y="126" font-size="9" font-weight="900" text-anchor="middle" fill="#ea580c">Esdras</text></g></g>
-      </svg>
-    </button>
-    <p class="hint"><span aria-hidden="true">👆</span> Toca la caja para abrirlo</p>
-    <p class="from-dhana">Hecho con cariño por Dhana 🧡</p>
-  </div>
-  <div id="opened" class="gstage" hidden>
-    <div class="sparks" aria-hidden="true"><i style="left:8%;top:18%;animation-delay:0s"></i><i style="left:22%;top:70%;animation-delay:0.37s"></i><i style="left:85%;top:22%;animation-delay:0.74s"></i><i style="left:92%;top:60%;animation-delay:1.1099999999999999s"></i><i style="left:15%;top:45%;animation-delay:1.48s"></i><i style="left:70%;top:85%;animation-delay:1.85s"></i><i style="left:50%;top:12%;animation-delay:2.2199999999999998s"></i><i style="left:30%;top:90%;animation-delay:0.18999999999999995s"></i><i style="left:78%;top:40%;animation-delay:0.56s"></i><i style="left:5%;top:80%;animation-delay:0.9300000000000002s"></i><i style="left:60%;top:30%;animation-delay:1.3000000000000003s"></i><i style="left:40%;top:60%;animation-delay:1.6700000000000004s"></i></div>
-    <div class="bubble">¿Mis rodillas? Listas para el gym 😎</div>
+<!-- Avatar de Esdras (se usa en la pantalla de día completado) -->
+<template id="esd-tpl">
     <svg class="esd" viewBox="0 0 200 205" width="260" role="img" aria-label="Esdras tira el bastón y se pone en forma">
       <ellipse cx="100" cy="196" rx="60" ry="6" fill="#fff" opacity=".08"/>
       <g class="fit">
@@ -81,17 +60,11 @@
         <path d="M100 61L97 69H102" stroke="#7a4a2e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </svg>
-    <p class="eyebrow acc seq" style="--d:2.9s">Tu plan RodiFit está listo</p>
-    <h1 class="seq gtitle" style="--d:3s">¡A ponerse delicioso! 🔥</h1>
-    <p class="seq" style="font-size:1.1rem;--d:3.3s">Tu plan de entrenamiento, cuidando tus rodillas.</p>
-    <button class="btn seq cta" style="--d:4s" onclick="go('s2')">Ver mi plan →</button>
-  </div>
-  <div></div>
-  <div id="confetti" aria-hidden="true"></div>
-</section>
+</template>
+<div id="confetti" aria-hidden="true"></div>
 
 <!-- 2. Inicio -->
-<section class="screen" id="s2">
+<section class="screen on" id="s2">
   <div class="hero">
     <img class="hero-mark" src="assets/logo.svg" alt="">
     <h1 class="brand">Rodi<i>Fit</i></h1>
@@ -116,19 +89,17 @@
 
 <!-- 4. Plan -->
 <section class="screen" id="s4">
-  <div class="topbar"><div class="logo" style="font-size:1.6rem;margin-top:0"><img class="mark" src="assets/logo.svg" alt=""><span>Rodi<i>Fit</i></span></div><button class="icon" onclick="openSettings()" aria-label="Personalizar">⚙️</button></div>
+  <div class="topbar"><div class="logo" style="font-size:1.6rem;margin-top:0"><img class="mark" src="assets/logo.svg" alt=""><span>Rodi<i>Fit</i></span></div><button class="icon" onclick="openMenu()" aria-label="Configuración">⚙️</button></div>
   <div id="today"></div>
   <div id="pstats"></div>
   <div id="days"></div>
-  <button class="link" onclick="replayGift()">🎁 Ver el regalo otra vez</button>
-  <button class="link dim" onclick="restartAsk(this)">Reiniciar el mes</button>
 </section>
 
 <section class="screen" id="s5"><div id="ses"></div></section>
 
 <div id="modal" class="modal" hidden></div>
 
-<script src="js/data.js?v=47"></script>
-<script src="js/app.js?v=47"></script>
+<script src="js/data.js?v=48"></script>
+<script src="js/app.js?v=48"></script>
 </body>
 </html>

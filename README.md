@@ -6,16 +6,16 @@
 
 RodiFit es una web app de entrenamiento para personas con lesión de rodilla que quieren seguir yendo al gimnasio y bajar de peso **sin impacto ni carga en la rodilla**. Incluye un plan de 30 días, seguro para cualquier rodilla, usando las máquinas habituales de cualquier gimnasio.
 
-Nació como un regalo para un amigo con las rodillas lesionadas que no sabía qué máquinas usar.
+App personalizada para Esdras, que tiene las dos rodillas lesionadas y no sabía qué máquinas usar.
 
 ## Funcionalidades
 
-- 🎁 Pantalla de bienvenida personalizada (regalo).
 - 📅 Plan de 30 días: 5 días de entrenamiento y 2 de descanso por semana, con progresión de series y de minutos de cardio.
 - 🏋️ Sesión guiada por día: un ejercicio a la vez, con fotos de inicio y final del movimiento, máquina, series y repeticiones, y consejos.
 - 🚫 Solo ejercicios en los que la rodilla casi no se mueve ni recibe impacto.
 - 🔥 Cardio para quemar grasa: bicicleta, cuerdas de batalla sentado y cardio de brazos.
-- ✅ Progreso guardado en el navegador (`localStorage`).
+- ✅ Todo se guarda solo en el navegador (`localStorage`): días hechos, sesión en curso (ejercicio y series), peso y kg de cada máquina.
+- ⚙️ Rueda de configuración: cambiar fecha o peso, reiniciar el mes o empezar desde cero.
 - 📱 Diseño mobile-first, negro y naranja.
 
 ## Tecnología
@@ -25,7 +25,7 @@ HTML, CSS y JavaScript puro. Sin frameworks, sin dependencias, sin build ni back
 ## Estructura
 
 ```
-├── index.html              # Pantallas (regalo, inicio, plan, sesión)
+├── index.html              # Pantallas (inicio, plan, sesión)
 ├── css/
 │   └── styles.css          # Estilos y tema
 ├── js/
