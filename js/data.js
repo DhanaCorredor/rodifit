@@ -69,6 +69,9 @@ const WEEK=['pierna','torso','cardio','pierna2','torso','rest','rest'];
 // Fotos reales (inicio/final) de free-exercise-db, dominio público
 const IMG='assets/img/exercises/';
 const PH={gluteo:'Barbell_Hip_Thrust',abd:'Thigh_Abductor',add:'Thigh_Adductor',rdl:'Stiff-Legged_Dumbbell_Deadlift',gemelo:'Seated_Calf_Raise',puente:'Butt_Lift_Bridge',chest:'Leverage_Chest_Press',jalon:'Wide-Grip_Lat_Pulldown',remo:'Seated_Cable_Rows',hombro:'Leverage_Shoulder_Press',pec:'Butterfly',biceps:'Standing_Biceps_Cable_Curl',triceps:'Triceps_Pushdown_-_Rope_Attachment',face:'Face_Pull',plancha:'Plank',crunch:'Ab_Crunch_Machine',bici:'Bicycling_Stationary',cuerdas:'Battling_Ropes',circulos:'Arm_Circles'};
+
+// Fotos de las alternativas (abdbanda, addbalon y ergobrazos no tienen: se muestra la máquina a buscar)
+Object.assign(PH,{hipbanco:'Barbell_Hip_Thrust',pullthrough:'Pull_Through',hiper45:'Hyperextensions_Back_Extensions',gemprensa:'Calf_Press_On_The_Leg_Press_Machine',pressmanc:'Dumbbell_Bench_Press',pressmulti:'Smith_Machine_Bench_Press',jalonv:'V-Bar_Pulldown',remopolea:'Seated_Cable_Rows',remoinc:'Dumbbell_Incline_Row',hombromanc:'Seated_Dumbbell_Press',laterales:'Seated_Side_Lateral_Raise',cruce:'Cable_Crossover',apermanc:'Dumbbell_Flyes',curlmanc:'Seated_Dumbbell_Curl',curlmaq:'Machine_Preacher_Curls',tribarra:'Triceps_Pushdown',frances:'Lying_Dumbbell_Tricep_Extension',pajaro:'Reverse_Machine_Flyes',pajaromanc:'Dumbbell_Lying_Rear_Lateral_Raise',deadbug:'Dead_Bug',crunchsuelo:'Crunches',eliptica:'Elliptical_Trainer'});
 // Frases de motivación al terminar una sesión (una distinta cada día)
 const FRASES=[
  '¡Vamos mi negro, te estás poniendo divino! 🔥',
