@@ -4,7 +4,12 @@ let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("scree
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
 if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.started&&!st.start)st.start=lday();
 const home=()=>st.started?'s4':'s2';// s0 (bienvenida) no se vuelve a mostrar al ir atrás
-history.replaceState({id:home()},'');addEventListener('popstate',e=>{let id=e.state?.id||home();if(id==='s0'||id==='s3')id=home();if(id==='s4'&&st.started)plan();else go(id,false)});
+history.replaceState({id:home()},'');addEventListener('popstate',e=>{
+  // Tarjetas: "atrás" solo cierra la tarjeta abierta, sin cambiar de pantalla
+  if(mSkip){mSkip=false;const f=mThen;mThen=null;f?.();return}
+  const m=document.getElementById('modal');if(!m.hidden){m.hidden=true;const f=mBack;mBack=null;f?.();return}
+  if(e.state?.modal){history.back();return}
+  let id=e.state?.id||home();if(id==='s0'||id==='s3'||(!st.started&&id!=='s2'))id=home();if(id==='s4'&&st.started)plan();else go(id,false)});
 // Pide al navegador que no borre los datos guardados (progreso, peso, kg)
 try{navigator.storage?.persist?.()}catch(e){}
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
@@ -86,15 +91,15 @@ function finish(){stopRest();st.done[cur.d]=true;if(st.act===cur.d)delete st.act
 // - "dolor" en un ejercicio → se cambia por una alternativa para la próxima vez.
 // - dolor 2 sesiones seguidas → recomendar consultar a un profesional.
 // - hinchazón de golpe, bloqueo o fallo → parar y consultar a un médico.
-function openKnee(){const m=document.getElementById('modal');m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">🦵</div><h2 id="mt">¿Cómo se sintió la rodilla hoy?</h2>
+function openKnee(){openModal(`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">🦵</div><h2 id="mt">¿Cómo se sintió la rodilla hoy?</h2>
   <div class="knee3"><button onclick="kneeAns('bien')"><span>😊</span>Bien</button><button onclick="kneeAns('molestia')"><span>😐</span>Molestia</button><button onclick="kneeAns('dolor')"><span>😣</span>Dolor</button></div>
-  <button class="link dim" onclick="closeModal();celebrate()">Saltar</button></div>`;m.hidden=false}
+  <button class="link dim" onclick="closeModal(0,celebrate)">Saltar</button></div>`,()=>celebrate())}
 function kneeAns(v){if(v!=='dolor'){saveKnee(v,[],false);return}
-  const L=dayEx(cur.d),m=document.getElementById('modal');
-  m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">¿Qué ejercicio te dolió?</h2><p>Lo cambiamos por otro que trabaja lo mismo. Si no lo sabes, deja todo sin marcar.</p>
+  const L=dayEx(cur.d);
+  openModal(`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">¿Qué ejercicio te dolió?</h2><p>Lo cambiamos por otro que trabaja lo mismo. Si no lo sabes, deja todo sin marcar.</p>
   <div class="alts">${L.map((e,k)=>`<button class="opt" aria-pressed="false" data-o="${e.orig}" onclick="this.classList.toggle('cur');this.setAttribute('aria-pressed',this.classList.contains('cur'))"><b>${e.n}</b><span>${e.m}</span></button>`).join('')}</div>
   <button class="opt flag" aria-pressed="false" onclick="this.classList.toggle('cur');this.setAttribute('aria-pressed',this.classList.contains('cur'))"><b>⚠️ Se hinchó de golpe, se bloqueó o falló</b><span>Márcalo si te ha pasado hoy</span></button>
-  <button class="btn" onclick="saveKnee('dolor',[...document.querySelectorAll('.alts .opt.cur')].map(b=>b.dataset.o),!!document.querySelector('.opt.flag.cur'))">Guardar</button></div>`}
+  <button class="btn" onclick="saveKnee('dolor',[...document.querySelectorAll('.alts .opt.cur')].map(b=>b.dataset.o),!!document.querySelector('.opt.flag.cur'))">Guardar</button></div>`,()=>saveKnee('dolor',[],false))}
 function saveKnee(v,pain,flag){const L=dayEx(cur.d),x=st.ses[cur.d];x.knee=v;x.pain=pain;
   st.painSw=st.painSw||{};L.forEach(e=>delete st.painSw[e.orig]);   // el aviso de cambio ya se vio en esta sesión
   st.hurt=st.hurt||[];const sw=[];
@@ -136,16 +141,17 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 function confetti(){const c=document.getElementById('confetti');for(let k=0;k<90;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'%';i.style.background=k%3?'#f97316':'#fff';i.style.animationDuration=(1.8+Math.random()*1.6)+'s';i.style.animationDelay=Math.random()*.4+'s';c.appendChild(i)}setTimeout(()=>{c.innerHTML=''},4500)}
 function newMonth(){st.months=(st.months||0)+1;st.done={};delete st.ses;delete st.act;st.start=lday();save();plan()}
 // Menú de configuración (rueda ⚙️)
-function openMenu(){const m=document.getElementById('modal');m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">⚙️</div><h2 id="mt">Configuración</h2>
+function openMenu(){openModal(`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">⚙️</div><h2 id="mt">Configuración</h2>
   <p>Tu progreso, tu peso y los kg de cada máquina se guardan solos en este móvil.</p>
-  <button class="btn" onclick="closeModal();openSettings()">✏️ Cambiar fecha o peso</button>
-  <button class="btn sec" onclick="closeModal();showIntro()">📖 Cómo funciona</button>
+  <button class="btn" onclick="closeModal(0,openSettings)">✏️ Cambiar fecha o peso</button>
+  <button class="btn sec" onclick="closeModal(0,showIntro)">📖 Cómo funciona</button>
   <button class="btn sec" onclick="confirmAsk(this,'¿Seguro? Se borran los días hechos de este mes. Toca otra vez',restartMonth)">🔁 Reiniciar el mes</button>
   <button class="btn sec" onclick="confirmAsk(this,'¿Seguro? Se borra TODO: plan, pesos y kg. Toca otra vez',resetAll)">🗑️ Empezar desde cero</button>
-  <button class="link dim" onclick="closeModal()">Cerrar</button></div>`;m.hidden=false}
+  <button class="link dim" onclick="closeModal()">Cerrar</button></div>`)}
 function confirmAsk(b,msg,fn){if(b.dataset.ok)return fn();const t=b.textContent;b.dataset.ok=1;b.textContent=msg;setTimeout(()=>{b.dataset.ok='';b.textContent=t},4000)}
-function restartMonth(){st.done={};delete st.ses;delete st.act;st.start=lday();save();closeModal();plan()}
-function resetAll(){try{localStorage.removeItem('rodifit');localStorage.removeItem('rodifit-intro')}catch(e){}st={};closeModal();
+function restartMonth(){st.done={};delete st.ses;delete st.act;st.start=lday();save();closeModal(0,plan)}
+function resetAll(){try{localStorage.removeItem('rodifit');localStorage.removeItem('rodifit-intro')}catch(e){}st={};closeModal(0,resetForm)}
+function resetForm(){
   ['f-peso','f-meta'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-start').value=lday();
   document.getElementById('go').textContent='Empezar mi plan →';document.querySelector('label[for=f-peso]').textContent='Peso actual (kg)';upd();renderPeso();go('s2')}
 // Peso semanal
@@ -165,12 +171,20 @@ function addPeso(){const v=+document.getElementById('f-kg').value;
   if(!v||v<30||v>300){document.getElementById('wmsg').textContent='Escribe un peso entre 30 y 300 kg.';return}
   st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();renderPeso();document.getElementById('wmsg').textContent='Guardado ✔'}
 function pesoDue(){const S=[{f:st.start},...(st.pesos||[])].map(p=>p.f).sort(),l=S[S.length-1];return st.started&&(!l||(new Date(hoy())-new Date(l))/864e5>=7)&&!(st.start>hoy())}
-function showWeighModal(){const m=document.getElementById('modal');m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">⚖️</div><h2 id="mt">¡Semana completada!</h2><p>Toca pesarte. Apunta tu peso de hoy y mira tu evolución.</p>
+function showWeighModal(){openModal(`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">⚖️</div><h2 id="mt">¡Semana completada!</h2><p>Toca pesarte. Apunta tu peso de hoy y mira tu evolución.</p>
   <input type="number" id="m-kg" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Peso de hoy (kg)" aria-label="Peso de hoy en kg"><p id="m-msg" class="wmsg"></p>
-  <button class="btn" onclick="saveModal()">Guardar peso</button><button class="link dim" onclick="closeModal(true)">Ahora no</button></div>`;m.hidden=false;setTimeout(()=>document.getElementById('m-kg').focus(),300)}
+  <button class="btn" onclick="saveModal()">Guardar peso</button><button class="link dim" onclick="closeModal(true)">Ahora no</button></div>`,()=>{st.wdismiss=hoy();save()});setTimeout(()=>document.getElementById('m-kg').focus(),300)}
 function saveModal(){const v=+document.getElementById('m-kg').value;if(!v||v<30||v>300){document.getElementById('m-msg').textContent='Escribe un peso entre 30 y 300 kg.';return}
-  st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();closeModal();plan()}
-function closeModal(later){if(later){st.wdismiss=hoy();save()}document.getElementById('modal').hidden=true}
+  st.pesos=(st.pesos||[]).filter(p=>p.f!==hoy());st.pesos.push({f:hoy(),kg:v});save();closeModal(0,plan)}
+// Cada tarjeta abierta tiene su propia entrada en el historial. Cerrarla con un botón la quita (history.back);
+// "then" se ejecuta después, para no mezclar la navegación siguiente con esa vuelta atrás.
+let mBack=null,mSkip=false,mThen=null;
+function openModal(html,onBack){const m=document.getElementById('modal');m.innerHTML=html;mBack=onBack||null;
+  if(m.hidden){m.hidden=false;history.pushState({...history.state,modal:1},'')}}
+function closeModal(later,then){if(later){st.wdismiss=hoy();save()}const m=document.getElementById('modal');mBack=null;
+  if(m.hidden){then?.();return}m.hidden=true;
+  if(history.state?.modal){mSkip=true;mThen=then||null;history.back()}else then?.()}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget){if(history.state?.modal)history.back();else closeModal()}});
 function wpill(){const S=[...(st.peso0?[{f:st.start,kg:st.peso0}]:[]),...(st.pesos||[])].sort((a,b)=>a.f<b.f?-1:1);if(!S.length)return "";
   const l=S[S.length-1].kg,d=+(S[0].kg-l).toFixed(1);return `<button class="wpill" onclick="openSettings()" aria-label="Ver peso">⚖️ ${fmt(l)} kg${d>0?" · −"+fmt(d):""}</button>`}
 function qd(n){const x=new Date();if(n==='lun')x.setDate(x.getDate()+((8-x.getDay())%7||7));else x.setDate(x.getDate()+n);document.getElementById('f-start').value=lday(x);upd()}
@@ -186,11 +200,11 @@ function kgRow(id){const H=st.kgh?.[id]||[],t=hoy(),prev=[...H].reverse().find(x
 function kgSet(id,v){v=+v;st.kgh=st.kgh||{};const H=(st.kgh[id]||[]).filter(x=>x.f!==hoy());if(v>0)H.push({f:hoy(),kg:v});st.kgh[id]=H.slice(-30);save()}
 function kgStep(id,d){const i=document.getElementById('kg'),v=Math.max(0,(+i.value||0)+d);i.value=v;kgSet(id,v)}
 // Cambiar ejercicio por una alternativa (se recuerda para los próximos días)
-function openSwap(){const L=dayEx(cur.d),e=L[S().i],o=e.orig,opts=[o,...(ALT[o]||[])],m=document.getElementById('modal');
-  m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Cambiar ejercicio</h2><p>¿No está libre o no hay esa máquina? Elige otro que trabaja lo mismo y cuida la rodilla.</p>
+function openSwap(){const L=dayEx(cur.d),e=L[S().i],o=e.orig,opts=[o,...(ALT[o]||[])];
+  openModal(`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Cambiar ejercicio</h2><p>¿No está libre o no hay esa máquina? Elige otro que trabaja lo mismo y cuida la rodilla.</p>
   <div class="alts">${opts.map(id=>`<button class="opt${id===e.id?' cur':''}" onclick="doSwap('${o}','${id}')"><b>${id===e.id?'✓ ':''}${EX[id].n}${id===o?' (original)':''}</b><span>${EX[id].m}</span></button>`).join('')}</div>
-  <p class="fhint">Se usará también los próximos días. Puedes volver al original cuando quieras.</p><button class="link dim" onclick="closeModal()">Cancelar</button></div>`;m.hidden=false}
-function doSwap(o,id){st.sw=st.sw||{};if(id===o)delete st.sw[o];else st.sw[o]=id;const x=S();x.sets[x.i]=[];save();closeModal();show()}
+  <p class="fhint">Se usará también los próximos días. Puedes volver al original cuando quieras.</p><button class="link dim" onclick="closeModal()">Cancelar</button></div>`)}
+function doSwap(o,id){st.sw=st.sw||{};if(id===o)delete st.sw[o];else st.sw[o]=id;const x=S();x.sets[x.i]=[];save();closeModal(0,show)}
 // Migración de datos de versiones anteriores
 if(st.cur){const c=st.cur,L=dayEx(c.d);st.ses=st.ses||{};const x=st.ses[c.d]={i:c.i||0,t0:c.t0||Date.now(),sets:{},dur:60};
   L.forEach((e,k)=>{const n=c.sets?.[e.id];if(n)x.sets[k]=Array(n).fill(true)});if(!st.done[c.d])st.act=c.d;delete st.cur;save()}
