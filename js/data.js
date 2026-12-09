@@ -21,6 +21,43 @@ const EX={
  cuerdas:{n:'Cuerdas de batalla (sentado)',mu:'Cardio: hombros, brazos, core',m:'Cuerdas de batalla (zona funcional)',t:'Siéntate en un banco para no cargar las rodillas. 30 s a tope y 30 s de descanso.',r:'10 × 30 s'},
  circulos:{n:'Círculos de brazos rápidos',mu:'Cardio: hombros',m:'Sin material (de pie o sentado)',t:'Brazos estirados, círculos pequeños y rápidos. Cambia de sentido a mitad.',r:'4 × 45 s'}
 };
+// Alternativas (por si en el gym no hay esa máquina). Mismos músculos, 0 impacto,
+// sin flexión profunda, sin arrodillarse y sin carga pesada sobre la columna.
+// Las que no tienen foto muestran la máquina que hay que buscar.
+Object.assign(EX,{
+ hipbanco:{n:'Hip thrust con mancuerna en banco',mu:'Glúteo mayor, femoral',m:'Banco plano + mancuerna o barra',t:'Espalda alta en el banco, mancuerna sobre la cadera. Empuja con los talones.',r:'12'},
+ pullthrough:{n:'Pull-through en polea',mu:'Glúteo, femoral',m:'Polea baja con cuerda',t:'De espaldas a la polea, cuerda entre las piernas. Lleva la cadera atrás con las rodillas quietas y sube apretando glúteo.',r:'12'},
+ hiper45:{n:'Hiperextensión en banco 45°',mu:'Femoral, glúteo, zona lumbar',m:'Banco de hiperextensiones (45°)',t:'Rodillas estiradas y quietas. Baja despacio y sube hasta alinear el cuerpo, sin pasarte.',r:'12'},
+ abdbanda:{n:'Abducción sentado con banda',mu:'Glúteo medio, abductores',m:'Banda elástica (minibanda) y un banco',t:'Banda por encima de las rodillas. Abre las piernas despacio y vuelve controlando.',r:'20'},
+ addbalon:{n:'Aducción sentado con balón',mu:'Aductores (interior del muslo)',m:'Balón o esterilla doblada y un banco',t:'Aprieta el balón entre las rodillas 5 segundos y suelta.',r:'12'},
+ gemprensa:{n:'Gemelo en prensa',mu:'Gemelos y sóleo',m:'Prensa de piernas',t:'Piernas casi estiradas y quietas. Solo empuja con la punta de los pies. Pon los seguros.',r:'15'},
+ pressmanc:{n:'Press de pecho con mancuernas en banco',mu:'Pectoral, tríceps, hombro frontal',m:'Banco plano + mancuernas',t:'Pies apoyados en el suelo. Baja hasta la altura del pecho.',r:'10'},
+ pressmulti:{n:'Press de banca en multipower',mu:'Pectoral, tríceps, hombro frontal',m:'Multipower (máquina Smith) + banco',t:'Baja la barra al pecho controlando. Pon los topes de seguridad.',r:'10'},
+ jalonv:{n:'Jalón con agarre estrecho',mu:'Dorsal ancho, bíceps',m:'Polea alta con triángulo',t:'Saca el pecho y lleva el triángulo al esternón.',r:'10'},
+ remopolea:{n:'Remo en polea baja sentado',mu:'Espalda media, dorsal, bíceps',m:'Polea baja con triángulo',t:'Rodillas un poco flexionadas y quietas. Tira con la espalda, no con el cuerpo.',r:'10'},
+ remoinc:{n:'Remo con mancuernas en banco inclinado',mu:'Espalda media, dorsal, bíceps',m:'Banco inclinado + mancuernas',t:'Pecho apoyado en el banco y pies en el suelo. Junta las escápulas.',r:'10'},
+ hombromanc:{n:'Press de hombro con mancuernas sentado',mu:'Deltoides (hombro), tríceps',m:'Banco con respaldo + mancuernas',t:'Espalda pegada al respaldo. No bloquees los codos arriba.',r:'10'},
+ laterales:{n:'Elevaciones laterales sentado',mu:'Deltoides lateral',m:'Mancuernas + banco',t:'Sube hasta la altura de los hombros, codos un poco flexionados.',r:'12'},
+ cruce:{n:'Cruce de poleas',mu:'Pectoral',m:'Dos poleas altas',t:'Pies firmes, sin girar. Junta las manos delante del pecho.',r:'12'},
+ apermanc:{n:'Aperturas con mancuernas en banco',mu:'Pectoral',m:'Banco plano + mancuernas',t:'Codos ligeramente flexionados. Baja sin pasarte del hombro.',r:'12'},
+ curlmanc:{n:'Curl de bíceps con mancuernas sentado',mu:'Bíceps, antebrazo',m:'Mancuernas + banco',t:'Espalda apoyada, sin balancear.',r:'12'},
+ curlmaq:{n:'Curl en máquina o banco Scott',mu:'Bíceps',m:'Máquina de bíceps / banco Scott',t:'Brazos bien apoyados. Baja despacio.',r:'12'},
+ tribarra:{n:'Extensión de tríceps con barra en polea',mu:'Tríceps',m:'Polea alta con barra',t:'Codos pegados al cuerpo. Solo se mueve el antebrazo.',r:'12'},
+ frances:{n:'Press francés con mancuerna tumbado',mu:'Tríceps',m:'Banco plano + mancuerna',t:'Codos apuntando al techo. Baja la mancuerna detrás de la cabeza despacio.',r:'12'},
+ pajaro:{n:'Pájaros en pec deck inverso',mu:'Hombro posterior, trapecio',m:'Pec deck sentado mirando al respaldo',t:'Abre los brazos juntando las escápulas.',r:'15'},
+ pajaromanc:{n:'Pájaros con mancuernas en banco inclinado',mu:'Hombro posterior, trapecio',m:'Banco inclinado + mancuernas ligeras',t:'Pecho apoyado. Abre los brazos en cruz, sin impulso.',r:'15'},
+ deadbug:{n:'Dead bug',mu:'Abdomen, core',m:'Esterilla',t:'Tumbado boca arriba. Estira brazo y pierna contrarios sin despegar la zona lumbar.',r:'10'},
+ crunchsuelo:{n:'Crunch en el suelo',mu:'Abdomen (recto abdominal)',m:'Esterilla',t:'Pies apoyados. Sube solo los hombros, sin tirar del cuello.',r:'15'},
+ eliptica:{n:'Elíptica',mu:'Cardio: piernas, glúteo, corazón',m:'Elíptica',t:'Zancada corta y resistencia baja. Si notas la rodilla, cambia a bici.',r:''},
+ ergobrazos:{n:'Ergómetro de brazos',mu:'Cardio: hombros, brazos, corazón',m:'Ergómetro de brazos (bici de manos)',t:'Sentado. Ritmo constante, cambia de sentido a mitad.',r:''}
+});
+const ALT={
+ gluteo:['hipbanco','puente','pullthrough'],rdl:['pullthrough','hiper45'],abd:['abdbanda'],add:['addbalon'],gemelo:['gemprensa'],
+ puente:['gluteo','hipbanco'],chest:['pressmanc','pressmulti'],jalon:['jalonv','remopolea'],remo:['remopolea','remoinc'],
+ hombro:['hombromanc','laterales'],pec:['cruce','apermanc'],biceps:['curlmanc','curlmaq'],triceps:['tribarra','frances'],
+ face:['pajaro','pajaromanc'],plancha:['deadbug','crunchsuelo'],crunch:['crunchsuelo','deadbug'],
+ bici:['eliptica','ergobrazos'],cuerdas:['ergobrazos','circulos'],circulos:['ergobrazos','cuerdas']
+};
 const DAYS={
  pierna:{n:'Pierna y core 🦵',e:['gluteo','rdl','abd','add','gemelo','plancha','bici']},
  torso:{n:'Torso 💪',e:['chest','jalon','remo','hombro','pec','biceps','triceps','face','bici']},

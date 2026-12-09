@@ -318,3 +318,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #s2 .nav .btn{position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(249,115,22,.35)}
 #s2 .nav .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3s 1.5s infinite}
 @media (prefers-reduced-motion:reduce){#s2::before,#s2::after,.hero-mark,.brand,#s2 .nav .btn::after{animation:none}}
+/* v49: saludo, duración, cambiar ejercicio, día completado, último peso */
+.hello{margin:6px 0 14px}.hello h1{font-size:1.7rem;margin:0;letter-spacing:-.01em}.hello h1 i{font-style:normal;color:var(--acc);text-shadow:0 0 16px rgba(249,115,22,.55)}
+.hello p{margin-top:4px;color:var(--txt);font-weight:600}
+.hello-s{color:var(--txt);font-weight:600;margin:6px 0 2px;line-height:1.45}.hello-s b{color:var(--acc)}
+.durs{display:flex;align-items:center;gap:6px;margin:0 0 12px}.durs>span{font-size:1.1rem}
+.durs button{flex:1;min-height:44px;background:rgba(255,255,255,.05);color:var(--txt);border:1px solid rgba(249,115,22,.35);border-radius:99px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.durs button.on{background:var(--acc);color:#000;border-color:var(--acc);box-shadow:0 0 14px rgba(249,115,22,.5)}
+.today .durs{margin:10px 0 0}.today .durs button{background:rgba(0,0,0,.2);border-color:rgba(0,0,0,.35);color:inherit}.today .durs button.on{background:#000;color:var(--acc);border-color:#000;box-shadow:none}
+.swap{margin-left:auto;flex:none;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.5);color:var(--acc2);font:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+.donebar{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45);color:#86efac;border-radius:12px;padding:10px 12px;font-size:.9rem;font-weight:700;margin-bottom:12px;text-align:center}
+.nofig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;background:rgba(255,255,255,.04)!important;border:1px dashed rgba(249,115,22,.5);color:var(--txt)}
+.nofig span{font-size:3rem;line-height:1}.nofig b{font-size:1.1rem}.nofig small{color:var(--mut);font-size:.8rem}
+.kglast{color:var(--acc);font-weight:900}
+.alts{display:flex;flex-direction:column;text-align:left;max-height:55vh;overflow:auto}.alts .opt{margin-bottom:8px}.alts .opt.cur{border-color:var(--acc)}

@@ -15,6 +15,9 @@ App personalizada para Esdras, que tiene las dos rodillas lesionadas y no sabía
 - 🚫 Solo ejercicios en los que la rodilla casi no se mueve ni recibe impacto.
 - 🔥 Cardio para quemar grasa: bicicleta, cuerdas de batalla sentado y cardio de brazos.
 - ✅ Todo se guarda solo en el navegador (`localStorage`): días hechos, sesión en curso (ejercicio y series), peso y kg de cada máquina.
+- ⏱ Duración de la sesión ajustable (45 min, 1 h o 1 h 20): cambia las series y los minutos de cardio.
+- 🔄 Botón "Cambiar" para usar una alternativa (mismo músculo, segura para la rodilla) si no hay esa máquina; se recuerda para los próximos días.
+- 🏋️ Peso por ejercicio con el de la última vez a la vista.
 - ⚙️ Rueda de configuración: cambiar fecha o peso, reiniciar el mes o empezar desde cero.
 - 📱 Diseño mobile-first, negro y naranja.
 
