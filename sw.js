@@ -1,8 +1,8 @@
 // Offline: guarda en caché todo lo que se carga (útil en gimnasios con mala cobertura)
-const C = 'rodifit-v49';
+const C = 'rodifit-v50';
 importScripts('js/data.js');
 const used = new Set(Object.values(DAYS).flatMap(d => d.e));
-const CORE = ['./', 'index.html', 'css/styles.css?v=49', 'js/data.js?v=49', 'js/app.js?v=49', 'manifest.json', 'assets/icons/icon-192.png', 'assets/logo.svg',
+const CORE = ['./', 'index.html', 'css/styles.css?v=50', 'js/data.js?v=50', 'js/app.js?v=50', 'manifest.json', 'assets/icons/icon-192.png', 'assets/logo.svg',
   ...[...new Set([...used].map(id => PH[id]))].flatMap(n => [0, 1].map(f => IMG + n + '/' + f + '.jpg'))];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== C).map(n => caches.delete(n))))); self.clients.claim(); });

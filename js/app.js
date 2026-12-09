@@ -13,10 +13,10 @@ function plan(){try{wl?.release()}catch(e){}wl=null;
   const fd=(n)=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})},fut=st.start>lday();
   const done=st.done||{},n=Object.values(done).filter(Boolean).length,next=[...Array(30)].map((_,i)=>i+1).find(d=>!done[d]);
   const em=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").pop(),nm=d=>DAYS[WEEK[(d-1)%7]].n.split(" ").slice(0,-1).join(" ");
-  const wp=wpill();document.getElementById("today").innerHTML=next?`<div class="today">${wp}<span class="eyebrow">${fut?"Empiezas el "+fd(0):"Mes "+((st.months||0)+1)+" · Hoy toca"}</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
+  const wp=wpill(),kl=(st.kneeLog||[]).slice(-2),kw=kl[kl.length-1]?.flag?`<div class="kalert red">🛑 La última sesión la rodilla se hinchó, se bloqueó o falló. Consulta a un médico antes de entrenar pierna.</div>`:kl.length===2&&kl.every(k=>k.v==='dolor')?`<div class="kalert">⚠️ Llevas 2 sesiones seguidas con dolor de rodilla. Consulta con tu médico o fisioterapeuta antes de seguir.</div>`:"";document.getElementById("today").innerHTML=kw+(next?`<div class="today">${wp}<span class="eyebrow">${fut?"Empiezas el "+fd(0):"Mes "+((st.months||0)+1)+" · Hoy toca"}</span><h2>Día ${next} · ${nm(next)} ${em(next)}</h2>
     <p>${dayEx(next).length?dayEx(next).length+" ejercicios · "+durTxt(durOf(next)):"Día de descanso. ¡También cuenta!"}</p>${dayEx(next).length?durBar(next):""}
     <button class="btn" onclick="openDay(${next})">${st.ses?.[next]&&dayEx(next).length?"Continuar sesión · ejercicio "+(st.ses[next].i+1)+" →":dayEx(next).length?"Empezar sesión →":"Ver descanso →"}</button></div>`
-    :`<div class="today">${wp}<span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`;
+    :`<div class="today">${wp}<span class="eyebrow">¡Mes ${(st.months||0)+1} completado!</span><h2>Lo lograste 🏆</h2><p>30 días cuidando tus rodillas. El próximo mes sube un poco la intensidad.</p><button class="btn" onclick="newMonth()">Empezar el mes ${(st.months||0)+2} →</button></div>`);
   let rk=0;for(let k=(next||31)-1;k>=1&&done[k];k--)rk++;const wk=Math.ceil((next||30)/7),dt=d=>{const x=new Date(st.start+"T12:00");x.setDate(x.getDate()+d-1);return x},td=hoy();
   document.getElementById("pstats").innerHTML=`<div class="mprog"><div class="mbar"><div style="width:${n/30*100}%"></div></div><div class="mrow"><span><b>${n}</b>/30 días</span><span>🔥 Racha <b>${rk}</b></span><span>Semana <b>${wk}</b>/5</span></div></div>`;
   let h="";for(let w=1;w<=5;w++){const D0=(w-1)*7+1,D1=Math.min(w*7,30),T=[];for(let d=D0;d<=D1;d++)if(dayEx(d).length)T.push(d);const hd=T.filter(d=>done[d]).length;
@@ -60,7 +60,7 @@ function show(){stopRest();const d=cur.d,L=dayEx(d),i=L.length?S().i:0,D=DAYS[WE
     <div class="nav"><button class="btn" onclick="finish()">Descanso hecho ✔</button></div>`}
   else{const e=L[i],x=e.dose.split('×').map(s=>s.trim()),n=x.length>1?parseInt(x[0]):1,rest=/s$/.test(e.dose)?30:75;
     h+=`<div class="segs">${L.map((_,k)=>`<i class="${k<i?'ok':k===i?'cur':''}"></i>`).join('')}</div>
-    <p class="eyebrow acc">Ejercicio ${i+1} de ${L.length}</p><h2 class="exn">${e.n}</h2>
+    ${st.painSw?.[e.orig]&&e.id!==e.orig?`<div class="kalert ok">🔄 Cambiado por <b>${e.n}</b> porque <b>${st.painSw[e.orig]}</b> te dolió la última vez.</div>`:''}<p class="eyebrow acc">Ejercicio ${i+1} de ${L.length}</p><h2 class="exn">${e.n}</h2>
     <div class="chips">${e.mu.replace(/^Cardio: /,'Cardio, ').split(', ').map(m=>`<span>${m}</span>`).join('')}</div>
     ${PH[e.id]?`<img class="fig" data-p="${PH[e.id]}" src="${IMG}${PH[e.id]}/0.jpg" alt="Persona haciendo ${e.n}">`:`<div class="fig nofig" role="img" aria-label="Sin foto: busca ${e.m}"><span>🏋️</span><b>${e.m}</b><small>Ejercicio alternativo · busca esta máquina o material</small></div>`}
     <div class="dose">${x.length>1?`<div><b>${n}</b><span>series</span></div><div><b>${x[1]}</b><span>${/s$/.test(x[1])?'por serie':'repeticiones'}</span></div>`:`<div style="grid-column:span 2"><b>${e.dose}</b><span>a ritmo cómodo</span></div>`}</div>
@@ -80,7 +80,37 @@ function doSet(b,s,k){const x=S(),a=x.sets[x.i]=x.sets[x.i]||[];a[k]=!a[k];b.cla
   rti=setInterval(()=>{t--;f();if(t<=0){stopRest();try{navigator.vibrate?.([200,100,200])}catch(e){}beep()}},1000)}
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.6);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.6)}catch(e){}}
 function pre(L,i){[L[i],L[i+1]].forEach((e,k)=>{if(e&&PH[e.id])[0,1].slice(0,k?1:2).forEach(f=>{new Image().src=IMG+PH[e.id]+"/"+f+".jpg"})})}
-function finish(){stopRest();st.done[cur.d]=true;if(st.act===cur.d)delete st.act;save();const L=dayEx(cur.d);if(!L.length)return plan();
+function finish(){stopRest();st.done[cur.d]=true;if(st.act===cur.d)delete st.act;save();if(!dayEx(cur.d).length)return plan();openKnee()}
+// Regla del dolor (al terminar la sesión del día):
+// - "dolor" en un ejercicio → se cambia por una alternativa para la próxima vez.
+// - dolor 2 sesiones seguidas → recomendar consultar a un profesional.
+// - hinchazón de golpe, bloqueo o fallo → parar y consultar a un médico.
+function openKnee(){const m=document.getElementById('modal');m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">🦵</div><h2 id="mt">¿Cómo se sintió la rodilla hoy?</h2>
+  <div class="knee3"><button onclick="kneeAns('bien')"><span>😊</span>Bien</button><button onclick="kneeAns('molestia')"><span>😐</span>Molestia</button><button onclick="kneeAns('dolor')"><span>😣</span>Dolor</button></div>
+  <button class="link dim" onclick="closeModal();celebrate()">Saltar</button></div>`;m.hidden=false}
+function kneeAns(v){if(v!=='dolor'){saveKnee(v,[],false);return}
+  const L=dayEx(cur.d),m=document.getElementById('modal');
+  m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">¿Qué ejercicio te dolió?</h2><p>Lo cambiamos por otro que trabaja lo mismo. Si no lo sabes, deja todo sin marcar.</p>
+  <div class="alts">${L.map((e,k)=>`<button class="opt" aria-pressed="false" data-o="${e.orig}" onclick="this.classList.toggle('cur');this.setAttribute('aria-pressed',this.classList.contains('cur'))"><b>${e.n}</b><span>${e.m}</span></button>`).join('')}</div>
+  <button class="opt flag" aria-pressed="false" onclick="this.classList.toggle('cur');this.setAttribute('aria-pressed',this.classList.contains('cur'))"><b>⚠️ Se hinchó de golpe, se bloqueó o falló</b><span>Márcalo si te ha pasado hoy</span></button>
+  <button class="btn" onclick="saveKnee('dolor',[...document.querySelectorAll('.alts .opt.cur')].map(b=>b.dataset.o),!!document.querySelector('.opt.flag.cur'))">Guardar</button></div>`}
+function saveKnee(v,pain,flag){const L=dayEx(cur.d),x=st.ses[cur.d];x.knee=v;x.pain=pain;
+  st.painSw=st.painSw||{};L.forEach(e=>delete st.painSw[e.orig]);   // el aviso de cambio ya se vio en esta sesión
+  st.hurt=st.hurt||[];const sw=[];
+  pain.forEach(o=>{const was=st.sw?.[o]||o;if(!st.hurt.includes(was))st.hurt.push(was);
+    const alt=[o,...(ALT[o]||[])].find(id=>id!==was&&!st.hurt.includes(id));
+    if(alt){st.sw=st.sw||{};if(alt===o)delete st.sw[o];else st.sw[o]=alt;st.painSw[o]=EX[was].n;sw.push([EX[was].n,EX[alt].n])}});
+  st.kneeLog=[...(st.kneeLog||[]).filter(k=>k.d!==cur.d||k.m!==(st.months||0)),{f:hoy(),d:cur.d,m:st.months||0,v,flag}].slice(-60);
+  save();closeModal();
+  const two=st.kneeLog.length>1&&st.kneeLog.slice(-2).every(k=>k.v==='dolor');
+  let note='';
+  if(flag)note+=`<div class="kalert red">🛑 <b>Para de entrenar la pierna y consulta a un médico.</b> Hinchazón de golpe, bloqueo o que la rodilla falle no es normal.</div>`;
+  else if(two)note+=`<div class="kalert">⚠️ <b>Llevas 2 sesiones seguidas con dolor.</b> Antes de seguir, consulta con tu médico o fisioterapeuta.</div>`;
+  if(sw.length)note+=`<div class="kalert ok">🔄 Para la próxima vez: ${sw.map(([a,b])=>`<b>${a}</b> → <b>${b}</b>`).join(', ')}.</div>`;
+  else if(v==='dolor'&&!pain.length&&!flag&&!two)note+=`<div class="kalert">Apuntado. Si te vuelve a doler, marca qué ejercicio fue y lo cambiamos.</div>`;
+  if(v==='molestia')note+=`<div class="kalert">Apuntado. Si se repite, baja un poco el peso o usa 🔄 Cambiar en ese ejercicio.</div>`;
+  celebrate(note)}
+function celebrate(note=''){const L=dayEx(cur.d);
   const n=Object.values(st.done).filter(Boolean).length,series=L.reduce((s,e)=>s+(e.dose.includes('×')?parseInt(e.dose):1),0),t0=st.ses?.[cur.d]?.t0||Date.now(),min=Math.min(180,Math.max(1,Math.round((Date.now()-t0)/60000)));
   const frase=FRASES[(cur.d-1+(st.months||0)*7)%FRASES.length];
   confetti();
@@ -91,7 +121,7 @@ function finish(){stopRest();st.done[cur.d]=true;if(st.act===cur.d)delete st.act
     <p class="eyebrow acc">Día ${cur.d} completado</p>
     <h2 class="quote2" id="tw" aria-label="${frase.replace(/"/g,"&quot;")}"></h2>
     <div class="kpis"><div><b data-c="${L.length}">0</b><span>ejercicios</span></div><div><b data-c="${series}">0</b><span>series</span></div><div><b data-c="${min}">0</b><span>minutos</span></div><div><b data-c="${pc}" data-s="%">0</b><span>del mes</span></div></div>
-    <button class="btn shine" onclick="plan()">Volver al plan</button></div>`;
+    ${note}<button class="btn shine" onclick="plan()">Volver al plan</button></div>`;
   const sv=document.getElementById("esd-tpl")?.content.querySelector(".esd");if(sv){const c=sv.cloneNode(true);c.querySelectorAll(".old,.cane,.head>defs,.head>circle[fill^='url']").forEach(x=>x.remove());c.classList.add("esd-win");c.removeAttribute("width");document.getElementById("winav").appendChild(c)}
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,tw=document.getElementById("tw");
   tw.textContent=frase;

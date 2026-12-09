@@ -18,6 +18,7 @@ App personalizada para Esdras, que tiene las dos rodillas lesionadas y no sabía
 - ⏱ Duración de la sesión ajustable (45 min, 1 h o 1 h 20): cambia las series y los minutos de cardio.
 - 🔄 Botón "Cambiar" para usar una alternativa (mismo músculo, segura para la rodilla) si no hay esa máquina; se recuerda para los próximos días.
 - 🏋️ Peso por ejercicio con el de la última vez a la vista.
+- 🦵 Al terminar la sesión: "¿cómo se sintió la rodilla?". Si un ejercicio dolió, se cambia por una alternativa; con dolor 2 sesiones seguidas o hinchazón/bloqueo, recomienda consultar a un profesional.
 - ⚙️ Rueda de configuración: cambiar fecha o peso, reiniciar el mes o empezar desde cero.
 - 📱 Diseño mobile-first, negro y naranja.
 
