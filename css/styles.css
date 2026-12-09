@@ -363,3 +363,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sbig{font-size:4rem;line-height:1;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(249,115,22,.5))}
 .dots{display:flex;justify-content:center;gap:8px;margin:8px 0}.dots i{width:8px;height:8px;border-radius:99px;background:#444;transition:width .3s,background .3s}.dots i.on{width:24px;background:var(--acc)}
 @media (prefers-reduced-motion:reduce){#s0::before,#s0::after,#s3::before,.wel>*,.wel-foot,.sbig,.wbar i{animation:none}}
+/* v52: muñeco de Esdras en la bienvenida */
+.wav{width:200px;max-width:55vw}.wav .esd-win{max-width:none}
+.wel .brand{font-size:2rem}
+.wbar i{animation-duration:4s}

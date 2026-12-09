@@ -197,7 +197,10 @@ if(st.cur){const c=st.cur,L=dayEx(c.d);st.ses=st.ses||{};const x=st.ses[c.d]={i:
 if(st.kg){st.kgh=st.kgh||{};for(const id in st.kg)if(!st.kgh[id])st.kgh[id]=[{f:'',kg:st.kg[id]}];delete st.kg;save()}
 // Arranque: al final, cuando todo está definido
 // Bienvenida: sale cada vez que se abre la app y pasa sola en unos segundos (o con un toque)
-function welcome(){const el=document.getElementById('wtoday');
+// El muñeco de Esdras (versión en forma, sin bastón) en la bienvenida
+function avatar(box,glow){const sv=document.getElementById('esd-tpl')?.content.querySelector('.esd'),b=document.getElementById(box);if(!sv||!b)return;const c=sv.cloneNode(true);
+  c.querySelectorAll(glow?'.old,.cane':".old,.cane,.head>defs,.head>circle[fill^='url']").forEach(x=>x.remove());c.classList.add('esd-win');c.removeAttribute('width');c.setAttribute('aria-label','Esdras en forma');b.replaceChildren(c)}
+function welcome(){avatar('wav',true);const el=document.getElementById('wtoday');
   if(!st.started)el.innerHTML='<span>Tu plan de 30 días sin impacto en la rodilla</span>';
   else{const a=st.act,x=st.ses?.[a],next=[...Array(30)].map((_,i)=>i+1).find(d=>!st.done[d]);
     el.innerHTML=a&&x&&!st.done[a]?`<small>Sigues donde lo dejaste</small><b>Día ${a} · ${DAYS[WEEK[(a-1)%7]].n}</b><span>Ejercicio ${x.i+1} de ${dayEx(a).length}</span>`
@@ -205,7 +208,7 @@ function welcome(){const el=document.getElementById('wtoday');
       :st.start>hoy()?`<small>Empiezas pronto</small><b>Día 1 · ${DAYS[WEEK[0]].n}</b>`
       :dayEx(next).length?`<small>Hoy toca</small><b>Día ${next} · ${DAYS[WEEK[(next-1)%7]].n}</b><span>${dayEx(next).length} ejercicios · ${durTxt(durOf(next))}</span>`
       :`<small>Hoy toca</small><b>Descanso 😴</b><span>También cuenta</span>`}
-  history.replaceState({id:'s0'},'');wt=setTimeout(enter,3500)}
+  history.replaceState({id:'s0'},'');wt=setTimeout(enter,4000)}
 let wt=null;
 function enter(){clearTimeout(wt);if(!document.getElementById('s0').classList.contains('on'))return;
   if(!localStorage.getItem('rodifit-intro'))return showIntro();route()}
