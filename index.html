@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <title>RodiFit</title>
-<link rel="stylesheet" href="css/styles.css?v=50">
+<link rel="stylesheet" href="css/styles.css?v=51">
 </head>
 <body>
 
@@ -63,8 +63,33 @@
 </template>
 <div id="confetti" aria-hidden="true"></div>
 
+<!-- 0. Bienvenida (cada vez que se abre) -->
+<section class="screen on" id="s0" onclick="enter()">
+  <div class="wel">
+    <img class="hero-mark" src="assets/logo.svg" alt="">
+    <h1 class="brand">Rodi<i>Fit</i></h1>
+    <p class="wel-hi">Bienvenido, <b>Esdras</b> 👋</p>
+    <p class="wel-sub">Hoy vamos a ponernos divinos y deliciosos 🔥</p>
+    <div id="wtoday" class="wel-today"></div>
+  </div>
+  <div class="wel-foot"><button class="btn shine" onclick="event.stopPropagation();enter()">¡Vamos! →</button><div class="wbar" aria-hidden="true"><i></i></div></div>
+</section>
+
+<!-- 1. Cómo funciona (la primera vez y desde ⚙️) -->
+<section class="screen" id="s3">
+  <div class="itop"><span class="eyebrow acc">Cómo funciona</span><button class="link dim" onclick="introDone()">Saltar</button></div>
+  <div class="slides" id="slides">
+    <div class="slide"><div class="sbig">🦵</div><h2>Tu plan de 30 días</h2><p>5 días de gimnasio y 2 de descanso por semana. Sin saltos, sin impacto y con la rodilla casi quieta en todos los ejercicios.</p></div>
+    <div class="slide"><div class="sbig">🏋️</div><h2>En el gimnasio</h2><p>Cada ejercicio te dice <b>qué máquina buscar</b>. Toca cada serie al terminarla y arranca el descanso.</p><p>Apunta los <b>kg</b>: la próxima vez verás los de la última vez.</p></div>
+    <div class="slide"><div class="sbig">⏱️🔄</div><h2>A tu medida</h2><p>Elige <b>45 min, 1 h o 1 h 20</b> y las series se ajustan solas.</p><p>¿No hay esa máquina o está ocupada? Toca <b>🔄 Cambiar</b> y te damos otra que trabaja lo mismo.</p></div>
+    <div class="slide"><div class="sbig">😊 😐 😣</div><h2>Escucha a tu rodilla</h2><p>Al terminar te preguntamos cómo se sintió. Si un ejercicio te duele, lo cambiamos por otro.</p><p class="note">Esta app no sustituye el consejo médico. Si tu lesión es reciente o te han operado, consulta con tu médico o fisioterapeuta antes de entrenar.</p></div>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="nav"><button class="btn" id="inext" onclick="introNext()">Siguiente →</button></div>
+</section>
+
 <!-- 2. Inicio -->
-<section class="screen on" id="s2">
+<section class="screen" id="s2">
   <div class="hero">
     <img class="hero-mark" src="assets/logo.svg" alt="">
     <h1 class="brand">Rodi<i>Fit</i></h1>
@@ -84,7 +109,7 @@
     <p id="f-diff" class="fhint"></p>
   </div>
   <div id="peso"></div>
-  <p class="note">Esta app no sustituye a un médico. Si un ejercicio te duele, páralo y cámbialo por otro.</p>
+  <p class="note">Esta app no sustituye el consejo médico. Si tu lesión es reciente o te han operado, consulta con tu médico o fisioterapeuta antes de entrenar.</p>
   <div class="nav"><button class="btn" id="go" onclick="start()">Empezar mi plan →</button></div>
 </section>
 
@@ -101,7 +126,7 @@
 
 <div id="modal" class="modal" hidden></div>
 
-<script src="js/data.js?v=50"></script>
-<script src="js/app.js?v=50"></script>
+<script src="js/data.js?v=51"></script>
+<script src="js/app.js?v=51"></script>
 </body>
 </html>

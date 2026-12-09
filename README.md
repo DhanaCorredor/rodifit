@@ -10,6 +10,7 @@ App personalizada para Esdras, que tiene las dos rodillas lesionadas y no sabía
 
 ## Funcionalidades
 
+- 👋 Bienvenida al abrir ("Bienvenido, Esdras") con lo que toca hoy, y una guía de "Cómo funciona" la primera vez (también en ⚙️).
 - 📅 Plan de 30 días: 5 días de entrenamiento y 2 de descanso por semana, con progresión de series y de minutos de cardio.
 - 🏋️ Sesión guiada por día: un ejercicio a la vez, con fotos de inicio y final del movimiento, máquina, series y repeticiones, y consejos.
 - 🚫 Solo ejercicios en los que la rodilla casi no se mueve ni recibe impacto.
@@ -29,7 +30,7 @@ HTML, CSS y JavaScript puro. Sin frameworks, sin dependencias, sin build ni back
 ## Estructura
 
 ```
-├── index.html              # Pantallas (inicio, plan, sesión)
+├── index.html              # Pantallas (bienvenida, cómo funciona, inicio, plan, sesión)
 ├── css/
 │   └── styles.css          # Estilos y tema
 ├── js/

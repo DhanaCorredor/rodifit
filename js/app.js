@@ -3,7 +3,8 @@ function lday(x=new Date()){return new Date(x-x.getTimezoneOffset()*60000).toISO
 let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
 let st={};try{st=JSON.parse(localStorage.getItem('rodifit')||'{}')}catch(e){}
 if(st.inj)st.started=1;if(!st.started||typeof st.done!=='object')st={};if(st.started&&!st.start)st.start=lday();
-const home=()=>st.started?'s4':'s2';history.replaceState({id:home()},'');addEventListener('popstate',e=>{const id=e.state?.id||home();if(id==='s4'&&st.started)plan();else go(id,false)});
+const home=()=>st.started?'s4':'s2';// s0 (bienvenida) no se vuelve a mostrar al ir atrás
+history.replaceState({id:home()},'');addEventListener('popstate',e=>{let id=e.state?.id||home();if(id==='s0'||id==='s3')id=home();if(id==='s4'&&st.started)plan();else go(id,false)});
 // Pide al navegador que no borre los datos guardados (progreso, peso, kg)
 try{navigator.storage?.persist?.()}catch(e){}
 const save=()=>{try{localStorage.setItem('rodifit',JSON.stringify(st))}catch(e){}};
@@ -138,12 +139,13 @@ function newMonth(){st.months=(st.months||0)+1;st.done={};delete st.ses;delete s
 function openMenu(){const m=document.getElementById('modal');m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="big">⚙️</div><h2 id="mt">Configuración</h2>
   <p>Tu progreso, tu peso y los kg de cada máquina se guardan solos en este móvil.</p>
   <button class="btn" onclick="closeModal();openSettings()">✏️ Cambiar fecha o peso</button>
+  <button class="btn sec" onclick="closeModal();showIntro()">📖 Cómo funciona</button>
   <button class="btn sec" onclick="confirmAsk(this,'¿Seguro? Se borran los días hechos de este mes. Toca otra vez',restartMonth)">🔁 Reiniciar el mes</button>
   <button class="btn sec" onclick="confirmAsk(this,'¿Seguro? Se borra TODO: plan, pesos y kg. Toca otra vez',resetAll)">🗑️ Empezar desde cero</button>
   <button class="link dim" onclick="closeModal()">Cerrar</button></div>`;m.hidden=false}
 function confirmAsk(b,msg,fn){if(b.dataset.ok)return fn();const t=b.textContent;b.dataset.ok=1;b.textContent=msg;setTimeout(()=>{b.dataset.ok='';b.textContent=t},4000)}
 function restartMonth(){st.done={};delete st.ses;delete st.act;st.start=lday();save();closeModal();plan()}
-function resetAll(){try{localStorage.removeItem('rodifit')}catch(e){}st={};closeModal();
+function resetAll(){try{localStorage.removeItem('rodifit');localStorage.removeItem('rodifit-intro')}catch(e){}st={};closeModal();
   ['f-peso','f-meta'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-start').value=lday();
   document.getElementById('go').textContent='Empezar mi plan →';document.querySelector('label[for=f-peso]').textContent='Peso actual (kg)';upd();renderPeso();go('s2')}
 // Peso semanal
@@ -194,4 +196,29 @@ if(st.cur){const c=st.cur,L=dayEx(c.d);st.ses=st.ses||{};const x=st.ses[c.d]={i:
   L.forEach((e,k)=>{const n=c.sets?.[e.id];if(n)x.sets[k]=Array(n).fill(true)});if(!st.done[c.d])st.act=c.d;delete st.cur;save()}
 if(st.kg){st.kgh=st.kgh||{};for(const id in st.kg)if(!st.kgh[id])st.kgh[id]=[{f:'',kg:st.kg[id]}];delete st.kg;save()}
 // Arranque: al final, cuando todo está definido
-if(st.started){const a=st.act,x=st.ses?.[a];if(a&&x&&!st.done[a]&&Date.now()-x.t0<12*36e5)openDay(a);else plan()}
+// Bienvenida: sale cada vez que se abre la app y pasa sola en unos segundos (o con un toque)
+function welcome(){const el=document.getElementById('wtoday');
+  if(!st.started)el.innerHTML='<span>Tu plan de 30 días sin impacto en la rodilla</span>';
+  else{const a=st.act,x=st.ses?.[a],next=[...Array(30)].map((_,i)=>i+1).find(d=>!st.done[d]);
+    el.innerHTML=a&&x&&!st.done[a]?`<small>Sigues donde lo dejaste</small><b>Día ${a} · ${DAYS[WEEK[(a-1)%7]].n}</b><span>Ejercicio ${x.i+1} de ${dayEx(a).length}</span>`
+      :!next?'<small>Mes completado</small><b>🏆 ¡Lo lograste!</b>'
+      :st.start>hoy()?`<small>Empiezas pronto</small><b>Día 1 · ${DAYS[WEEK[0]].n}</b>`
+      :dayEx(next).length?`<small>Hoy toca</small><b>Día ${next} · ${DAYS[WEEK[(next-1)%7]].n}</b><span>${dayEx(next).length} ejercicios · ${durTxt(durOf(next))}</span>`
+      :`<small>Hoy toca</small><b>Descanso 😴</b><span>También cuenta</span>`}
+  history.replaceState({id:'s0'},'');wt=setTimeout(enter,3500)}
+let wt=null;
+function enter(){clearTimeout(wt);if(!document.getElementById('s0').classList.contains('on'))return;
+  if(!localStorage.getItem('rodifit-intro'))return showIntro();route()}
+function route(){history.replaceState({id:home()},'');
+  if(!st.started)return go('s2',false);const a=st.act,x=st.ses?.[a];
+  if(a&&x&&!st.done[a]&&Date.now()-x.t0<12*36e5)openDay(a);else plan()}
+// Cómo funciona: la primera vez y desde ⚙️
+function showIntro(){const sl=document.getElementById('slides');go('s3',false);sl.scrollLeft=0;introSync()}
+function introNext(){const sl=document.getElementById('slides'),k=Math.round(sl.scrollLeft/sl.clientWidth);
+  if(k>=sl.children.length-1)return introDone();sl.scrollTo({left:(k+1)*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function introSync(){const sl=document.getElementById('slides'),k=Math.round(sl.scrollLeft/sl.clientWidth),last=k>=sl.children.length-1;
+  document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===k));
+  document.getElementById('inext').textContent=last?'¡Entendido, a entrenar! →':'Siguiente →'}
+['scroll','scrollend'].forEach(ev=>document.getElementById('slides').addEventListener(ev,introSync,{passive:true}));
+function introDone(){try{localStorage.setItem('rodifit-intro','1')}catch(e){}route()}
+welcome();
